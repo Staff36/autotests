@@ -1,0 +1,8 @@
+validations:
+  - name: "test"
+    expectedValue: "123123"
+    operation: "EQUALS"
+    executionPoint: "AFTER_LOAD"
+    caseConfig: "SimpleCase_GUEST"
+    step: "cart"
+    

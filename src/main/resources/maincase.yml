@@ -1,0 +1,203 @@
+customers:
+  guest:
+    name: Dmitry
+    surname: Tronin
+    phone: 9204050103
+    email: test-email@mail.ru
+    taxNumber: 222222222222
+    region:
+      kz_ru: Актюбинская область
+      kz_kz: Ақтөбе облысы
+    city:
+      kz_ru: Актобе
+      kz_kz: Ақтөбе
+    street: testStreet
+    customerType: GUEST
+  registered:
+    name: Dmitry
+    surname: Tronin
+    phone: 9204050103
+    email: test-email@mail.ru
+    taxNumber: 222222222222
+    region:
+      kz_ru: Актюбинская область
+      kz_kz: Ақтөбе облысы
+    city:
+      kz_ru: Актобе
+      kz_kz: Ақтөбе
+    street: testStreet
+    customerType: REGISTERED
+    
+paymentModes:
+  - name: kz-halykEpaySamsungPayPaymentMode
+    min: 0
+    max: 3000000
+#    discount: 10%
+  - name: kz-KaspiPay
+    min: 0
+    max: 3000000
+  - name: kz-bnplPaymentMode
+    min: 6000
+    max: 200000
+    
+    
+cases:
+  - name: SimpleCase_GUEST
+    lang: kz_kz
+    clearCookies: true
+    customerId: guest
+    paymentMode: kz-halykePayPaymentMode
+    deliveryMode: kz-small-other-cities
+    productsToCart:
+      - sku: SM-F966BDBCSKZ
+        qty: 1
+    steps:
+      - addToCart
+      - moveToCart
+      - cart
+      - checkoutLogin
+      - checkoutCustomerInfo
+      - checkoutDelivery
+      - checkoutPayment 
+
+  - name: SimpleCase_GUEST_mobile
+    lang: kz_ru
+    clearCookies: true
+    customerId: guest
+    paymentMode: kz-halykePayPaymentMode
+    deliveryMode: kz-small-other-cities
+    view: mobile
+    productsToCart:
+      - sku: SM-F966BDBCSKZ
+        qty: 1
+    steps:
+      - addToCart
+      - moveToCart
+      - cart
+      - checkoutLogin
+      - checkoutCustomerInfo
+      - checkoutDelivery
+      - checkoutPayment
+
+  - name: TRADE_IN_GUEST
+    lang: kz_kz
+    clearCookies: true
+    customerId: guest
+    paymentMode: kz-halykePayPaymentMode
+    deliveryMode: kz-small-other-cities
+    productsToCart:
+      - sku: SM-F966BDBCSKZ
+        qty: 1
+    addedServices:
+      - type: TRADE_IN
+        entrySku: SM-F966BDBCSKZ
+        brand: Apple
+        serviceSku: iPhone 16 Pro Max
+        memory: 256GB
+      - type: SAMSUNG_CARE
+        entrySku: SM-F966BDBCSKZ
+    steps:
+      - addToCart
+      - moveToCart
+      - cart
+      - checkoutLogin
+      - checkoutCustomerInfo
+      - checkoutDelivery
+      - checkoutPayment 
+
+  - name: SamsungCare_GUEST
+    lang: kz_ru
+    clearCookies: true
+    customerId: guest
+    paymentMode: kz-halykePayPaymentMode
+    deliveryMode: kz-small-other-cities
+    productsToCart:
+      - sku: SM-F966BDBCSKZ
+        qty: 1
+    addedServices:
+      - type: SAMSUNG_CARE
+        entrySku: SM-F966BDBCSKZ
+    steps:
+      - addToCart
+      - moveToCart
+      - cart
+      - checkoutLogin
+      - checkoutCustomerInfo
+      - checkoutDelivery
+      - checkoutPayment
+
+  - name: SamsungCare_REGISTERED
+    lang: kz_ru
+    clearCookies: true
+    customerId: registered
+    paymentMode: kz-halykePayPaymentMode
+    deliveryMode: kz-small-other-cities
+    addedServices:
+      - type: SAMSUNG_CARE
+        entrySku: SM-F966BDBCSKZ
+    productsToCart:
+      - sku: SM-F966BDBCSKZ
+        qty: 1
+    steps:
+      - addToCart
+      - moveToCart
+      - cart
+      - checkoutLogin
+      - checkoutCustomerInfo
+      - checkoutDelivery
+      - checkoutPayment 
+
+  - name: SimpleCase_REGISTERED
+    lang: kz_ru
+    customerId: registered
+    paymentMode: kz-halykePayPaymentMode
+    deliveryMode: kz-small-other-cities
+    productsToCart:
+      - sku: SM-F966BDBCSKZ
+        qty: 1
+    steps:
+      - addToCart
+      - moveToCart
+      - cart
+      - checkoutLogin
+      - checkoutCustomerInfo
+      - checkoutDelivery
+      - checkoutPayment 
+
+
+  - name: SamsungCareAndTradeIn_REGISTERED
+    lang: kz_ru
+    clearCookies: true
+    customerId: registered
+    paymentMode: kz-halykePayPaymentMode
+    deliveryMode: kz-small-other-cities
+    addedServices:
+      - type: SAMSUNG_CARE
+        entrySku: SM-F966BDBCSKZ
+      - type: TRADE_IN
+        entrySku: SM-F966BDBCSKZ
+        brand: Apple
+        serviceSku: iPhone 16 Pro Max
+        memory: 256GB
+    productsToCart:
+      - sku: SM-F966BDBCSKZ
+        qty: 1
+    steps:
+      - addToCart
+      - moveToCart
+      - cart
+      - checkoutLogin
+      - checkoutCustomerInfo
+      - checkoutDelivery
+      - checkoutPayment
+
+  - name: ERROR_CASE
+    lang: kz_ru
+    customerId: registered
+    paymentMode: kz-halykePayPaymentMode
+    deliveryMode: kz-small-other-cities
+    productsToCart:
+      - sku: SM-F966BDBCSKZ
+        qty: 1
+    steps:
+      - testAlert

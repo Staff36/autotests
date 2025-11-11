@@ -1,0 +1,158 @@
+package com.example.autotest.services.impl;
+
+import jakarta.annotation.PostConstruct;
+import lombok.RequiredArgsConstructor;
+import lombok.SneakyThrows;
+import lombok.extern.slf4j.Slf4j;
+
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileWriter;
+import java.io.InputStream;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Objects;
+
+import org.apache.commons.collections4.CollectionUtils;
+import org.apache.commons.collections4.MapUtils;
+import org.springframework.beans.factory.support.DefaultSingletonBeanRegistry;
+import org.springframework.context.ApplicationContext;
+import org.springframework.stereotype.Component;
+import org.yaml.snakeyaml.LoaderOptions;
+import org.yaml.snakeyaml.Yaml;
+import org.yaml.snakeyaml.constructor.Constructor;
+
+import com.example.autotest.AutotestApplication;
+import com.example.autotest.dto.ApplicationConfig;
+import com.example.autotest.dto.CaseConfig;
+import com.example.autotest.dto.CustomerInfo;
+import com.example.autotest.dto.PaymentModeInfo;
+import com.example.autotest.dto.Validation;
+import com.example.autotest.dto.ValidationsWrapper;
+import com.example.autotest.services.ApplicationConfigService;
+
+
+@Component
+@Slf4j
+@RequiredArgsConstructor
+public class ApplicationConfigServiceImpl implements ApplicationConfigService {
+    
+    private ApplicationConfig applicationConfig;
+    
+    @PostConstruct
+    public void setUp() {
+        initConfigs();        
+    }
+    
+    @SneakyThrows
+    private void initConfigs() {
+        ApplicationConfig config = new ApplicationConfig();
+        List<CaseConfig> caseConfigs = new ArrayList<>();
+        config.setCases(caseConfigs);
+        File directory = new File("cases");
+        if (directory.isDirectory() && Objects.nonNull(directory.listFiles())) {
+            List<File> list = Arrays.stream(directory.listFiles()).toList();
+            log.info("Files count {}", list.size());
+            for (File file : list) {
+                log.info("Reading file: {}", file.getName());
+                if (file.isDirectory()) {
+                    continue;
+                }
+                try (InputStream inputStream = new FileInputStream(file)) {
+                    String fileName = file.getName();
+                    if (fileName.endsWith("customers.yml")) {
+                        Yaml yaml = new Yaml(new Constructor(ApplicationConfig.class, new LoaderOptions()));
+                        ApplicationConfig temp = yaml.load(inputStream);
+                        config.setCustomers(temp.getCustomers());
+                    } else if (fileName.endsWith("payments.yml")) {
+                        Yaml yaml = new Yaml(new Constructor(ApplicationConfig.class, new LoaderOptions()));
+                        ApplicationConfig temp = yaml.load(inputStream);
+                        config.setPaymentModes(temp.getPaymentModes());
+                    } else if ((fileName.toLowerCase().contains("case") || fileName.toLowerCase().contains("_kz_kz_") || fileName.toLowerCase().contains("_kz_ru_"))
+                            && fileName.endsWith(".yml")) {
+                        Yaml yaml = new Yaml(new Constructor(CaseConfig.class, new LoaderOptions()));
+                        CaseConfig caseConfig = yaml.load(inputStream);
+                        caseConfig.setName(fileName.replace(".yml", ""));
+                        caseConfigs.add(caseConfig);
+                    }
+                }
+            }
+        }
+        applicationConfig = config;
+    }
+    
+    @Override
+    public List<CaseConfig> getCases() {
+        return CollectionUtils.emptyIfNull(applicationConfig.getCases()).stream()
+                .map(CaseConfig::clone)
+                .toList();
+    }
+
+    @Override
+    public CustomerInfo getCustomer(final String id) {
+        return MapUtils.emptyIfNull(applicationConfig.getCustomers()).get(id).clone();
+    }
+
+    @Override
+    public PaymentModeInfo getPaymentMode(final String id) {
+        return CollectionUtils.emptyIfNull(applicationConfig.getPaymentModes()).stream()
+                .filter(mode -> mode.getName().equals(id))
+                .findFirst()
+                .map(PaymentModeInfo::clone)
+                .orElse(null);
+    }
+
+    @Override
+    public List<PaymentModeInfo> getPaymentModes() {
+        return new ArrayList<>(CollectionUtils.emptyIfNull(applicationConfig.getPaymentModes()));
+    }
+
+    @Override
+    public CaseConfig getCaseForId(String id) {
+        return applicationConfig.getCases().stream().filter(caseConfig -> caseConfig.getName().equals(id))
+                .findFirst()
+                .map(CaseConfig::clone)
+                .orElseThrow(() -> new IllegalArgumentException("No such case with id " + id) );
+    }
+
+    @Override
+    @SneakyThrows
+    public void addValidation(final Validation validation) {
+        ValidationsWrapper wrapper;
+        String resourcePath = AutotestApplication.class.getClassLoader().getResource("cases").getPath();
+        File validations = Arrays.stream(new File(resourcePath).listFiles())
+                .filter(file -> file.getName().endsWith("validations.yml"))
+                .findFirst()
+                .get();
+        Yaml yaml = new Yaml(new Constructor(ValidationsWrapper.class, new LoaderOptions()));
+        try (InputStream inputStream = new FileInputStream(validations)) {
+            wrapper = yaml.load(inputStream);
+        }
+        wrapper.getValidations().add(validation);
+        try (FileWriter writer = new FileWriter(validations);){
+            yaml.dump(wrapper, writer);
+        }
+    }
+
+    @SneakyThrows
+    @Override
+    public List<Validation> getValidations() {
+        String resourcePath = AutotestApplication.class.getClassLoader().getResource("cases").getPath();
+        File validations = Arrays.stream(new File(resourcePath).listFiles())
+                .filter(file -> file.getName().endsWith("validations.yml"))
+                .findFirst()
+                .get();
+        Yaml yaml = new Yaml(new Constructor(ValidationsWrapper.class, new LoaderOptions()));
+        ValidationsWrapper wrapper = null;
+        try (InputStream inputStream = new FileInputStream(validations)) {
+            wrapper = yaml.load(inputStream);
+        }
+        return wrapper.getValidations();
+    }
+
+    @Override
+    public void reloadConfig() {
+        initConfigs();
+    }
+}

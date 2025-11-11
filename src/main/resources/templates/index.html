@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Autotests</title>
+    <script src="../static/index.js"></script>
+    <script src="https://code.jquery.com/jquery-3.1.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@stomp/stompjs@7.0.0/bundles/stomp.umd.min.js"></script>
+    <link rel="stylesheet" href="../static/index.css">
+</head>
+<body class="body-class">
+<div class="menu">
+    <div style="width: 70%">
+        <button onclick="openModal('validations')" class="open-popup menu-btn"> Validations</button>
+        <button onclick="reloadConfig()" class="menu-btn"> Reload Cases</button>
+    </div>
+    <h1 style="text-align: center" id="header"> AUTOTESTS </h1>
+</div>
+<div id="case-wrapper"></div>
+<div id="logs-wrapper"></div>
+<div class="popup-bg">
+    <div class="popup">
+        <div class="popup-header-line">
+            <h2 id="popup-header">Название</h2>
+            <img onclick="closeModal()" class="close-popup" src="../static/close.png" alt="">
+        </div>
+        <div id="popup-body" class="popup-body">
+            <form id="add-case-form" class="popup-form">
+                <label class="popup-form-field"> Name <input type="text" id="name"> </label>
+                <label class="popup-form-field"> Clear cookies <input type="checkbox" id="clearCookies"> </label>
+                <label class="popup-form-field"> Customer id <input type="text" id="customerId"> </label>
+                <label class="popup-form-field"> Payment mode <input type="text" id="paymentMode"> </label>
+                <label class="popup-form-field"> View 
+                    <input type="text" list="view-options">
+                    <datalist id="view-options">
+                        <option value="desktop">
+                        <option value="mobile">
+                    </datalist>
+                </label>
+                <label class="popup-form-field"> Multistore <input type="text" id="multistore"> </label>
+
+                <div style="display:flex; flex-direction: row">
+                <label class="popup-form-field"> Steps
+                    <input id="steps" type="text" list="steps-options">
+                    <datalist id="steps-options">
+                        <option value="cart">
+                        <option value="add-to-cart">
+                        <option value="add-to-cart">
+                    </datalist>
+                </label>
+                    <div class="plus-btn ">+</div>
+                </div>
+                <div style="background-color: #a8a8a8" id="step">Add-to-Cart</div>
+            </form>
+        </div>
+        <div id="popup-footer" class="popup-footer">
+            <button class="execute-btn">SUBMIT</button>
+        </div>
+    </div>
+</div>
+</body>
+</html>

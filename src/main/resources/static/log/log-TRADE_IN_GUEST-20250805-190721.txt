@@ -1,0 +1,15 @@
+AddToCartStepHandler: SM-F966BDBCSKZ SUCCESS-> Product [SM-F966BDBCSKZ] added to cart. Qty: 1
+CartPageStepHandler: TOTAL WITHOUT DISCOUNTS-> 1341990
+CartPageStepHandler: TRADE_IN DISCOUNT-> 1341990
+CartPageStepHandler: SAMSUNG_CARE-> Successfully added
+CartPageStepHandler: TOTAL CART-> 1251990
+CartPageStepHandler: DISCOUNT-> -90000
+ERROR: ERROR-> element click intercepted: Element is not clickable at point (384, 782)
+  (Session info: chrome=138.0.7204.184)
+Build info: version: '4.19.1', revision: 'abe0ee07dc'
+System info: os.name: 'Windows 10', os.arch: 'amd64', os.version: '10.0', java.version: '17.0.8.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [156d991648ebef4802c90daaabb1fac2, clickElement {id=f.DEA9250E880D9D19A97552D667D604A6.d.D57F42EE6F8D8902D0697BDB42B13020.e.14098}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 138.0.7204.184, chrome: {chromedriverVersion: 138.0.7204.183 (e90faf484dd..., userDataDir: C:\Users\tronin.d\AppData\L...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:63993}, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:63993/devtoo..., se:cdpVersion: 138.0.7204.184, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Element: [[ChromeDriver: chrome on windows (156d991648ebef4802c90daaabb1fac2)] -> xpath: //mat-expansion-panel-header[.//img[contains(@class, 'kz-halykEpaySamsungPayPaymentMode')]]]
+Session ID: 156d991648ebef4802c90daaabb1fac2

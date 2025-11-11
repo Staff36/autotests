@@ -1,0 +1,29 @@
+customers:
+  guest:
+    name: Dmitry
+    surname: Tronin
+    phone: 9204050103
+    email: test-email@mail.ru
+    taxNumber: 222222222222
+    region:
+      kz_ru: Актюбинская область
+      kz_kz: Ақтөбе облысы
+    city:
+      kz_ru: Актобе
+      kz_kz: Ақтөбе
+    street: testStreet
+    customerType: GUEST
+  registered:
+    name: Dmitry
+    surname: Tronin
+    phone: 9204050103
+    email: test-email@mail.ru
+    taxNumber: 222222222222
+    region:
+      kz_ru: Актюбинская область
+      kz_kz: Ақтөбе облысы
+    city:
+      kz_ru: Актобе
+      kz_kz: Ақтөбе
+    street: testStreet
+    customerType: REGISTERED

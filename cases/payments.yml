@@ -1,0 +1,11 @@
+paymentModes:
+  - name: kz-halykEpaySamsungPayPaymentMode
+    min: 0
+    max: 3000000
+  #    discount: 10%
+  - name: kz-KaspiPay
+    min: 0
+    max: 3000000
+  - name: kz-bnplPaymentMode
+    min: 6000
+    max: 200000
