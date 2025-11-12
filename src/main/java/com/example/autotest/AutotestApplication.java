@@ -15,18 +15,9 @@ import com.example.autotest.services.CaseService;
 @SpringBootApplication
 @RequiredArgsConstructor
 public class AutotestApplication {
-// public class AutotestApplication implements CommandLineRunner {
 
-    // private final CaseService caseService;
-    // private final ApplicationConfigService applicationConfigService;
-    
     public static void main(String[] args) {
         SpringApplication.run(AutotestApplication.class, args);
     }
 
-    // @Override
-    // public void run(String... args) {
-    //     log.info("Starting Autotest Application");
-    //     caseService.executeCases(applicationConfigService.getCases());
-    // }
 }

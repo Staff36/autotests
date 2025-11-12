@@ -1,5 +1,6 @@
 package com.example.autotest.services;
 
+import com.example.autotest.dto.CityDto;
 import lombok.SneakyThrows;
 
 import java.util.List;
@@ -12,6 +13,7 @@ import com.example.autotest.dto.Validation;
 public interface ApplicationConfigService {
     
     List<CaseConfig> getCases();
+    List<CityDto> getCities(boolean withTradeIn);
     CustomerInfo getCustomer(String id);
     PaymentModeInfo getPaymentMode(String id);
     List<PaymentModeInfo> getPaymentModes();

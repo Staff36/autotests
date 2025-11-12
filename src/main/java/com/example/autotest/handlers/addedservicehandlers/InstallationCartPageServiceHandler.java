@@ -1,10 +1,5 @@
 package com.example.autotest.handlers.addedservicehandlers;
 
-import static com.example.autotest.util.WebElementUtil.doActionWithRetry;
-import static com.example.autotest.util.WebElementUtil.getElementIfAvailable;
-import static com.example.autotest.util.WebElementUtil.waitClickable;
-import static com.example.autotest.util.WebElementUtil.waitForTime;
-
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
@@ -22,6 +17,8 @@ import com.example.autotest.dto.CustomerInfo;
 import com.example.autotest.dto.StepResult;
 import com.example.autotest.handlers.AddedServiceHandler;
 import com.example.autotest.services.ApplicationConfigService;
+
+import static com.example.autotest.util.WebElementUtil.*;
 
 @Slf4j
 @Component
@@ -45,28 +42,20 @@ public class InstallationCartPageServiceHandler implements AddedServiceHandler {
     public StepResult handleAddedService(final WebDriver webDriver, final CaseConfig caseConfig, final AddedService addedService) {
         StepResult stepResult = new StepResult(this.getClass().getSimpleName(), caseConfig);
         WebElement instalationBtn = waitClickable(webDriver, String.format(ADD_SAMSUNG_CARE_BTN, addedService.getEntrySku()));
-        new Actions(webDriver).moveToElement(instalationBtn).perform();
-        instalationBtn.click();
+        moveAndClick(webDriver, instalationBtn);
         WebElement cityList = waitClickable(webDriver, CITY_LIST);
-        new Actions(webDriver).moveToElement(cityList).perform();
-        cityList.click();
+        moveAndClick(webDriver, cityList);
 
         CustomerInfo customer = applicationConfigServiceImpl.getCustomer(caseConfig.getCustomerId());
         String city = customer.getCity().get(caseConfig.getLang());
         String citySelectPath = String.format(CITY_SELECT, city);
         waitForTime(2000, caseConfig.getName());
 
-        WebElement citySelectedElement = waitClickable(webDriver, citySelectPath);
-        new Actions(webDriver).moveToElement(citySelectedElement).perform();
-        citySelectedElement.click();
+        moveAndClick(webDriver, waitClickable(webDriver, citySelectPath));
 
-        WebElement consentTemplate = waitClickable(webDriver, CONSENT_TEMPLATE);
-        new Actions(webDriver).moveToElement(consentTemplate).perform();
-        consentTemplate.click();
+        moveAndClick(webDriver, waitClickable(webDriver, CONSENT_TEMPLATE));
 
-        WebElement addToCart = waitClickable(webDriver, ADD_TO_CART_BTN);
-        new Actions(webDriver).moveToElement(addToCart).perform();
-        addToCart.click();
+        moveAndClick(webDriver, waitClickable(webDriver, ADD_TO_CART_BTN));
 
         doActionWithRetry(3, caseConfig, config -> {
             WebElement nextStepButton = getNextStepButton(webDriver, caseConfig);

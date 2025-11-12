@@ -20,10 +20,11 @@ public class CaseConfig implements Cloneable {
     private List<CartProduct> productsToCart;
     private List<AddedService> addedServices;
     private List<String> steps;
-    private Map<ExecutionPoint, List<Validation>> stepValidationMap;
+    private List<Validation> validations;
     private Map<String, String> valuesToValidate =  new HashMap<>();
     private String lang;
     private String deliveryMode;
+    private boolean citiesValidationRequired;
     private boolean isCustomerLoggedIn;
 
     @Override
@@ -40,7 +41,6 @@ public class CaseConfig implements Cloneable {
             }
             clone.steps = new ArrayList<>(CollectionUtils.emptyIfNull(steps));
             clone.valuesToValidate.putAll(this.valuesToValidate);
-            // todo ADD STEP VALIDATION MAP CLONE
             return clone;
         } catch (CloneNotSupportedException e) {
             throw new AssertionError();

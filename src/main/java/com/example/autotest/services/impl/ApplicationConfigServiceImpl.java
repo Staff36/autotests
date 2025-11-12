@@ -1,5 +1,6 @@
 package com.example.autotest.services.impl;
 
+import com.example.autotest.dto.CityDto;
 import jakarta.annotation.PostConstruct;
 import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
@@ -13,6 +14,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
+import java.util.stream.Stream;
 
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.collections4.MapUtils;
@@ -37,7 +39,8 @@ import com.example.autotest.services.ApplicationConfigService;
 @Slf4j
 @RequiredArgsConstructor
 public class ApplicationConfigServiceImpl implements ApplicationConfigService {
-    
+
+    public static final String CASES = "cases";
     private ApplicationConfig applicationConfig;
     
     @PostConstruct
@@ -50,7 +53,7 @@ public class ApplicationConfigServiceImpl implements ApplicationConfigService {
         ApplicationConfig config = new ApplicationConfig();
         List<CaseConfig> caseConfigs = new ArrayList<>();
         config.setCases(caseConfigs);
-        File directory = new File("cases");
+        File directory = new File(CASES);
         if (directory.isDirectory() && Objects.nonNull(directory.listFiles())) {
             List<File> list = Arrays.stream(directory.listFiles()).toList();
             log.info("Files count {}", list.size());
@@ -69,6 +72,10 @@ public class ApplicationConfigServiceImpl implements ApplicationConfigService {
                         Yaml yaml = new Yaml(new Constructor(ApplicationConfig.class, new LoaderOptions()));
                         ApplicationConfig temp = yaml.load(inputStream);
                         config.setPaymentModes(temp.getPaymentModes());
+                    } else if (fileName.endsWith("cities.yml")) {
+                        Yaml yaml = new Yaml(new Constructor(ApplicationConfig.class, new LoaderOptions()));
+                        ApplicationConfig temp = yaml.load(inputStream);
+                        config.setCities(temp.getCities());
                     } else if ((fileName.toLowerCase().contains("case") || fileName.toLowerCase().contains("_kz_kz_") || fileName.toLowerCase().contains("_kz_ru_"))
                             && fileName.endsWith(".yml")) {
                         Yaml yaml = new Yaml(new Constructor(CaseConfig.class, new LoaderOptions()));
@@ -87,6 +94,15 @@ public class ApplicationConfigServiceImpl implements ApplicationConfigService {
         return CollectionUtils.emptyIfNull(applicationConfig.getCases()).stream()
                 .map(CaseConfig::clone)
                 .toList();
+    }
+
+    @Override
+    public List<CityDto> getCities(boolean withTradeIn) {
+        Stream<CityDto> stream = CollectionUtils.emptyIfNull(applicationConfig.getCities()).stream();
+        if (withTradeIn) {
+            return stream.map(CityDto::clone).filter(CityDto::isTradeInEnabled).toList();
+        }
+        return stream.map(CityDto::clone).toList();
     }
 
     @Override

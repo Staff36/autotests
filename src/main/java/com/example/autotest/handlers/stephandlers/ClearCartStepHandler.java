@@ -1,9 +1,5 @@
 package com.example.autotest.handlers.stephandlers;
 
-import static com.example.autotest.util.WebElementUtil.getElementIfAvailable;
-import static com.example.autotest.util.WebElementUtil.waitClickable;
-import static com.example.autotest.util.WebElementUtil.waitForTime;
-
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
@@ -19,6 +15,8 @@ import org.springframework.stereotype.Component;
 import com.example.autotest.dto.CaseConfig;
 import com.example.autotest.dto.StepResult;
 import com.example.autotest.handlers.StepHandler;
+
+import static com.example.autotest.util.WebElementUtil.*;
 
 @Slf4j
 @Component
@@ -57,13 +55,11 @@ public class ClearCartStepHandler implements StepHandler {
     }
 
     private static void clearCart(final WebDriver webDriver, String caseConfigName) {
-        WebElement webElement = waitClickable(webDriver, CLEAR_CART);
-        new Actions(webDriver).moveToElement(webElement).perform();
-        webElement.click();
+        WebElement clearCart = waitClickable(webDriver, CLEAR_CART);
+        moveAndClick(webDriver, clearCart);
         WebElement confirm = waitClickable(webDriver, CONFIRM_REMOVING);
         waitForTime(1000, caseConfigName);
-        new Actions(webDriver).moveToElement(confirm).perform();
-        confirm.click();
+        moveAndClick(webDriver, confirm);
     }
 
 }

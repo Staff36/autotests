@@ -12,6 +12,7 @@ import org.openqa.selenium.ElementClickInterceptedException;
 import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
@@ -39,9 +40,13 @@ public class WebElementUtil {
     }
 
     public static WebElement getElementIfAvailable(final WebDriver webDriver, String path, long timeout, String configName) {
+        return getElementIfAvailable(webDriver, path, timeout, TimeUnit.SECONDS, configName);
+    }
+
+    public static WebElement getElementIfAvailable(final WebDriver webDriver, String path, long timeout, TimeUnit timeUnit, String configName) {
         Duration currentTimeout = webDriver.manage().timeouts().getImplicitWaitTimeout();
         try {
-            webDriver.manage().timeouts().implicitlyWait(timeout, TimeUnit.SECONDS);
+            webDriver.manage().timeouts().implicitlyWait(timeout, timeUnit);
             WebElement webElement = webDriver.findElement(By.xpath(path));
             log.info("[{}]: Element [{}] found", configName, path);
             return webElement;
@@ -54,12 +59,17 @@ public class WebElementUtil {
     }
 
     public static void waitForTime(long time, String configName) {
-        log.info("[{}]: Wait for {} seconds", configName, time);
+        log.info("[{}]: Wait for {} millis", configName, time);
         try {
             Thread.sleep(time);
         } catch (InterruptedException e) {
             log.error("[{}]: Sleep interrupted, continuing step", configName);
         }
+    }
+
+    public static void moveAndClick(WebDriver webDriver, WebElement webElement) {
+        new Actions(webDriver).moveToElement(webElement).perform();
+        webElement.click();
     }
 
     public static boolean doActionWithRetry(int count, CaseConfig caseConfig, Predicate<CaseConfig> predicate) {

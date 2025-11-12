@@ -1,0 +1,433 @@
+cities:
+  - name: Астана
+    code: KZ-ALA
+    tradeInEnabled: true
+  - name: Алматы
+    code: KZ-AST
+    tradeInEnabled: true
+  - name: Шымкент
+    code: KZ-SHY
+    tradeInEnabled: true
+  - name: Акколь
+    code: KZ-AKM1
+    tradeInEnabled: true
+  - name: Атбасар
+    code: KZ-AKM2
+    tradeInEnabled: true
+  - name: Державинск
+    code: KZ-AKM3
+    tradeInEnabled: true
+  - name: Ерейментау
+    code: KZ-AKM4
+    tradeInEnabled: true
+  - name: Караоткель
+    code: KZ-AKM11
+    tradeInEnabled: true
+  - name: Есиль
+    code: KZ-AKM5
+    tradeInEnabled: true
+  - name: Кокшетау
+    code: KZ-AKM6
+    tradeInEnabled: true
+  - name: Косшы
+    code: KZ-AKM7
+    tradeInEnabled: true
+  - name: Макинск
+    code: KZ-AKM8
+    tradeInEnabled: true
+  - name: Степногорск
+    code: KZ-AKM9
+    tradeInEnabled: true
+  - name: Щучинск
+    code: KZ-AKM10
+    tradeInEnabled: true
+  - name: Степняк
+    code: KZ-AKT5
+    tradeInEnabled: true
+  - name: Актобе
+    code: KZ-AKT
+    tradeInEnabled: true
+  - name: Алга
+    code: KZ-AKT2
+    tradeInEnabled: true
+  - name: Жем
+    code: KZ-AKT3
+    tradeInEnabled: true
+  - name: Кандыагаш
+    code: KZ-AKT4
+    tradeInEnabled: true
+  - name: Темир
+    code: KZ-AKT6
+    tradeInEnabled: true
+  - name: Хромтау
+    code: KZ-AKT7
+    tradeInEnabled: true
+  - name: Шалкар
+    code: KZ-AKT8
+    tradeInEnabled: true
+  - name: Эмба
+    code: KZ-MAN8
+    tradeInEnabled: true
+  - name: Талдыкорган
+    code: KZ-ALM
+    tradeInEnabled: true
+  - name: Текели
+    code: KZ-ALM34
+    tradeInEnabled: true
+  - name: Отенай
+    code: KZ-ALM42
+    tradeInEnabled: true
+  - name: Байсерке
+    code: KZ-ALM2
+    tradeInEnabled: true
+  - name: Боралдай
+    code: KZ-ALM3
+    tradeInEnabled: true
+  - name: Екпинды
+    code: KZ-ALM4
+    tradeInEnabled: true
+  - name: Енбек
+    code: KZ-ALM5
+    tradeInEnabled: true
+  - name: Есик
+    code: KZ-ALM6
+    tradeInEnabled: true
+  - name: Жанаарна
+    code: KZ-ALM7
+    tradeInEnabled: true
+  - name: Саймасай
+    code: KZ-ALM43
+    tradeInEnabled: true
+  - name: Узынагаш
+    code: KZ-651
+    tradeInEnabled: true
+  - name: Панфилово
+    code: KZ-ALM44
+    tradeInEnabled: true
+  - name: Туздыбастау
+    code: KZ-ALM45
+    tradeInEnabled: true
+  - name: Райымбек
+    code: KZ-ALM46
+    tradeInEnabled: true
+  - name: Ушконыр (Шамалган)
+    code: KZ-ALM47
+    tradeInEnabled: true
+  - name: Абай
+    code: KZ-ALM41
+    tradeInEnabled: true
+  - name: Бесагаш
+    code: KZ-ALM40
+    tradeInEnabled: true
+  - name: Жанадауир
+    code: KZ-ALM8
+    tradeInEnabled: true
+  - name: Жанаталап
+    code: KZ-ALM9
+    tradeInEnabled: true
+  - name: Жапек Батыр
+    code: KZ-ALM10
+    tradeInEnabled: true
+  - name: Жаркент
+    code: KZ-ALM11
+    tradeInEnabled: true
+  - name: Жаугашты
+    code: KZ-ALM12
+    tradeInEnabled: true
+  - name: Жетыген
+    code: KZ-ALM13
+    tradeInEnabled: true
+  - name: КазЦИК
+    code: KZ-ALM14
+    tradeInEnabled: true
+  - name: Кайрат
+    code: KZ-ALM15
+    tradeInEnabled: true
+  - name: Конаев
+    code: KZ-ALM16
+    tradeInEnabled: true
+  - name: Караой
+    code: KZ-ALM17
+    tradeInEnabled: true
+  - name: Карасу
+    code: KZ-ALM18
+    tradeInEnabled: true
+  - name: Каскелен
+    code: KZ-ALM19
+    tradeInEnabled: true
+  - name: Коккайнар
+    code: KZ-ALM20
+    tradeInEnabled: true
+  - name: Коктерек
+    code: KZ-ALM21
+    tradeInEnabled: true
+  - name: Комсомол
+    code: KZ-ALM22
+    tradeInEnabled: true
+  - name: Косозен
+    code: KZ-ALM23
+    tradeInEnabled: true
+  - name: Коянкус
+    code: KZ-ALM24
+    tradeInEnabled: true
+  - name: Куйган
+    code: KZ-ALM25
+    tradeInEnabled: true
+  - name: Курты
+    code: KZ-ALM26
+    tradeInEnabled: true
+  - name: Междуреченское
+    code: KZ-ALM27
+    tradeInEnabled: true
+  - name: Мухаметжан Туймебаев
+    code: KZ-ALM28
+    tradeInEnabled: true
+  - name: Нургиса Тлендиев
+    code: KZ-ALM29
+    tradeInEnabled: true
+  - name: Отеген Батыр
+    code: KZ-ALM30
+    tradeInEnabled: true
+  - name: Покровка
+    code: KZ-ALM31
+    tradeInEnabled: true
+  - name: Сарканд
+    code: KZ-ALM32
+    tradeInEnabled: true
+  - name: Талгар
+    code: KZ-ALM33
+    tradeInEnabled: true
+  - name: Толе би
+    code: KZ-ALM35
+    tradeInEnabled: true
+  - name: Учарал
+    code: KZ-ALM36
+    tradeInEnabled: true
+  - name: Уштобе
+    code: KZ-ALM37
+    tradeInEnabled: true
+  - name: Байкент
+    code: KZ-ALM38
+    tradeInEnabled: true
+  - name: Чапаево
+    code: KZ-517
+    tradeInEnabled: true
+  - name: Ынтымак
+    code: KZ-ALM39
+    tradeInEnabled: true
+  - name: Алатау (ИЯФ)
+    code: KZ-ALM48
+    tradeInEnabled: true
+  - name: Жарсуат
+    code: KZ-ATY4
+    tradeInEnabled: true
+  - name: Атырау
+    code: KZ-ATY3
+    tradeInEnabled: true
+  - name: Кульсары
+    code: KZ-ATY2
+    tradeInEnabled: true
+  - name: Алтай
+    code: KZ-VOS1
+    tradeInEnabled: true
+  - name: Глубокое
+    code: KZ-VOS3
+    tradeInEnabled: true
+  - name: Зайсан
+    code: KZ-VOS5
+    tradeInEnabled: true
+  - name: Риддер
+    code: KZ-VOS8
+    tradeInEnabled: true
+  - name: Серебрянск
+    code: KZ-VOS10
+    tradeInEnabled: true
+  - name: Усть-Каменогорск
+    code: KZ-VOS11
+    tradeInEnabled: true
+  - name: Шар
+    code: KZ-VOS12
+    tradeInEnabled: true
+  - name: Шемонаиха
+    code: KZ-VOS13
+    tradeInEnabled: true
+  - name: Семей
+    code: KZ-VOS
+    tradeInEnabled: true
+  - name: Аягоз
+    code: KZ-VOS2
+    tradeInEnabled: true
+  - name: Курчатов
+    code: KZ-VOS6
+    tradeInEnabled: true
+  - name: Жанатас
+    code: KZ-ZHA1
+    tradeInEnabled: true
+  - name: Каратау
+    code: KZ-ZHA2
+    tradeInEnabled: true
+  - name: Кордай
+    code: KZ-ZHA3
+    tradeInEnabled: true
+  - name: Тараз
+    code: KZ-ZHA4
+    tradeInEnabled: true
+  - name: Шу
+    code: KZ-ZHA5
+    tradeInEnabled: true
+  - name: Аксай
+    code: KZ-ZAP1
+    tradeInEnabled: true
+  - name: Деркул
+    code: KZ-ZAP4
+    tradeInEnabled: true
+  - name: Зашаған
+    code: KZ-ZAP2
+    tradeInEnabled: true
+  - name: Орал
+    code: KZ-ZAP3
+    tradeInEnabled: true
+  - name: Абай
+    code: KZ-KAR1
+    tradeInEnabled: true
+  - name: Балхаш
+    code: KZ-KAR2
+    tradeInEnabled: true
+  - name: Караганды
+    code: KZ-KAR4
+    tradeInEnabled: true
+  - name: Каркаралинск
+    code: KZ-KAR5
+    tradeInEnabled: true
+  - name: Приозерск
+    code: KZ-KAR6
+    tradeInEnabled: true
+  - name: Сарань
+    code: KZ-KAR7
+    tradeInEnabled: true
+  - name: Темиртау
+    code: KZ-KAR9
+    tradeInEnabled: true
+  - name: Шахтинск
+    code: KZ-KAR10
+    tradeInEnabled: true
+  - name: Жезказган
+    code: KZ-KAR3
+    tradeInEnabled: true
+  - name: Сатпаев
+    code: KZ-KAR8
+    tradeInEnabled: true
+  - name: Аркалык
+    code: KZ-KUS1
+    tradeInEnabled: true
+  - name: Житикара
+    code: KZ-KUS2
+    tradeInEnabled: true
+  - name: Заречное
+    code: KZ-KUS7
+    tradeInEnabled: true
+  - name: Костанай
+    code: KZ-KUS3
+    tradeInEnabled: true
+  - name: Лисаковск
+    code: KZ-KUS4
+    tradeInEnabled: true
+  - name: Рудный
+    code: KZ-KUS5
+    tradeInEnabled: true
+  - name: Тобыл
+    code: KZ-KUS6
+    tradeInEnabled: true
+  - name: Аральск
+    code: KZ-KZY1
+    tradeInEnabled: true
+  - name: Байконыр
+    code: KZ-KZY2
+    tradeInEnabled: true
+  - name: Казалинск
+    code: KZ-KZY3
+    tradeInEnabled: true
+  - name: Кызылорда
+    code: KZ-KZY
+    tradeInEnabled: true
+  - name: Шиели
+    code: KZ-KZY5
+    tradeInEnabled: true
+  - name: Актау
+    code: KZ-MAN
+    tradeInEnabled: true
+  - name: Бейнеу
+    code: KZ-MAN2
+    tradeInEnabled: true
+  - name: Жанаозен
+    code: KZ-MAN3
+    tradeInEnabled: true
+  - name: Жетыбай
+    code: KZ-MAN4
+    tradeInEnabled: true
+  - name: Курык
+    code: KZ-MAN5
+    tradeInEnabled: true
+  - name: Форт Шевченко
+    code: KZ-MAN6
+    tradeInEnabled: true
+  - name: Шетпе
+    code: KZ-MAN7
+    tradeInEnabled: true
+  - name: Аксу
+    code: KZ-PAV1
+    tradeInEnabled: true
+  - name: Железинка
+    code: KZ-PAV2
+    tradeInEnabled: true
+  - name: Павлодар
+    code: KZ-PAV3
+    tradeInEnabled: true
+  - name: Экибастуз
+    code: KZ-PAV4
+    tradeInEnabled: true
+  - name: Булаево
+    code: KZ-SEV1
+    tradeInEnabled: true
+  - name: Каражал
+    code: KZ-SEV2
+    tradeInEnabled: true
+  - name: Петропавловск
+    code: KZ-SEV
+    tradeInEnabled: true
+  - name: Сергеевка
+    code: KZ-SEV4
+    tradeInEnabled: true
+  - name: Тайынша
+    code: KZ-SEV5
+    tradeInEnabled: true
+  - name: Мамлютка
+    code: KZ-VOS7
+    tradeInEnabled: true
+  - name: Арысь
+    code: KZ-YUZ1
+    tradeInEnabled: true
+  - name: Жетысай
+    code: KZ-YUZ2
+    tradeInEnabled: false
+  - name: Манкент
+    code: KZ-YUZ8
+    tradeInEnabled: true
+  - name: Аксукент
+    code: KZ-650
+    tradeInEnabled: true
+  - name: Кентау
+    code: KZ-YUZ3
+    tradeInEnabled: true
+  - name: Ленгер
+    code: KZ-YUZ4
+    tradeInEnabled: true
+  - name: Сарыагаш
+    code: KZ-YUZ5
+    tradeInEnabled: true
+  - name: Туркестан
+    code: KZ-YUZ6
+    tradeInEnabled: true
+  - name: Шардара
+    code: KZ-YUZ7
+    tradeInEnabled: true

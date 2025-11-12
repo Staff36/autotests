@@ -1,10 +1,5 @@
 package com.example.autotest.handlers.stephandlers;
 
-import static com.example.autotest.util.WebElementUtil.doActionWithRetry;
-import static com.example.autotest.util.WebElementUtil.getElementIfAvailable;
-import static com.example.autotest.util.WebElementUtil.waitClickable;
-import static com.example.autotest.util.WebElementUtil.waitForTime;
-
 import jakarta.annotation.PostConstruct;
 import lombok.extern.slf4j.Slf4j;
 
@@ -30,6 +25,8 @@ import com.example.autotest.dto.CaseConfig;
 import com.example.autotest.dto.CaseExecutionDto;
 import com.example.autotest.dto.StepResult;
 import com.example.autotest.services.ValidationService;
+
+import static com.example.autotest.util.WebElementUtil.*;
 
 @Slf4j
 @Component
@@ -95,8 +92,7 @@ public class CartPageStepHandler extends AbstractStepHandler {
             throws RuntimeException {
         doActionWithRetry(4, caseConfig, (config) -> {
             WebElement nextStep = getNextStepButton(webDriver, caseConfig);
-            new Actions(webDriver).moveToElement(nextStep).perform();
-            nextStep.click();
+            moveAndClick(webDriver, nextStep);
             return true;
         });
 

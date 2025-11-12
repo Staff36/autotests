@@ -1,8 +1,5 @@
 package com.example.autotest.handlers.addedservicehandlers;
 
-import static com.example.autotest.util.WebElementUtil.getElementIfAvailable;
-import static com.example.autotest.util.WebElementUtil.waitClickable;
-
 import lombok.extern.slf4j.Slf4j;
 
 import java.util.Objects;
@@ -17,6 +14,8 @@ import com.example.autotest.dto.AddedService;
 import com.example.autotest.dto.CaseConfig;
 import com.example.autotest.dto.StepResult;
 import com.example.autotest.handlers.AddedServiceHandler;
+
+import static com.example.autotest.util.WebElementUtil.*;
 
 @Slf4j
 @Component
@@ -33,14 +32,9 @@ public class SamsungCareCartPageServiceHandler implements AddedServiceHandler {
     public StepResult handleAddedService(final WebDriver webDriver, final CaseConfig caseConfig, final AddedService addedService) {
         StepResult stepResult = new StepResult(this.getClass().getSimpleName(), caseConfig);
         WebElement samsungCareBtn = waitClickable(webDriver, String.format(ADD_SAMSUNG_CARE_BTN, addedService.getEntrySku()));
-        new Actions(webDriver).moveToElement(samsungCareBtn).perform();
-        samsungCareBtn.click();
-        WebElement consentTemplate = waitClickable(webDriver, CONSENT_TEMPLATE);
-        new Actions(webDriver).moveToElement(consentTemplate).perform();
-        consentTemplate.click();
-        WebElement addToCart = waitClickable(webDriver, ADD_TO_CART_BTN);
-        new Actions(webDriver).moveToElement(addToCart).perform();
-        addToCart.click();
+        moveAndClick(webDriver, samsungCareBtn);
+        moveAndClick(webDriver, waitClickable(webDriver, CONSENT_TEMPLATE));
+        moveAndClick(webDriver, waitClickable(webDriver, ADD_TO_CART_BTN));
         getNextStepButton(webDriver, caseConfig);
         stepResult.getValidationResultMap().put(addedService.getType(), "Successfully added");
         WebElement scDiscount = getElementIfAvailable(webDriver, SC_COST, 5, caseConfig.getName());

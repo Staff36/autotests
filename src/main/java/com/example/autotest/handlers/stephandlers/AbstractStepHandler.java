@@ -3,10 +3,10 @@ package com.example.autotest.handlers.stephandlers;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
-import java.util.Collections;
 import java.util.List;
-import java.util.Optional;
 
+import org.apache.commons.collections4.CollectionUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.openqa.selenium.WebDriver;
 import org.springframework.stereotype.Component;
 
@@ -21,7 +21,7 @@ import com.example.autotest.services.ValidationService;
 @Slf4j
 @RequiredArgsConstructor
 public abstract class AbstractStepHandler implements StepHandler {
-
+    protected String stepName = this.getClass().getSimpleName().replace("StepHandler", StringUtils.EMPTY);
     private final ValidationService validationService;
 
     @Override
@@ -49,12 +49,12 @@ public abstract class AbstractStepHandler implements StepHandler {
 
     protected void prepareStep(final WebDriver webDriver, final CaseConfig caseConfig, StepResult stepResult)
             throws RuntimeException {
-        
+
     }
 
     protected void moveToNextStep(final WebDriver webDriver, final CaseConfig caseConfig, StepResult stepResult)
             throws RuntimeException {
-        
+
     }
 
     protected void afterLoadValidation(final WebDriver webDriver, final CaseConfig caseConfig, final StepResult stepResult) {
@@ -66,10 +66,10 @@ public abstract class AbstractStepHandler implements StepHandler {
     }
 
     private void handleValidations(final WebDriver webDriver, final CaseConfig caseConfig, final StepResult stepResult,
-            ExecutionPoint executionPoint) {
-        List<Validation> validations = Optional.ofNullable(caseConfig.getStepValidationMap())
-                .map(map -> map.get(executionPoint))
-                .orElse(Collections.emptyList());
+                                   ExecutionPoint executionPoint) {
+        List<Validation> validations = CollectionUtils.emptyIfNull(caseConfig.getValidations()).stream()
+                .filter(validation -> stepName.equalsIgnoreCase(validation.getStep()))
+                .toList();
         log.info("[{}]: validation on step [{}], executionPoint [{}], validationsCount:[{}]", caseConfig.getName(),
                 this.getClass().getSimpleName(), executionPoint, validations.size());
         for (Validation validation : validations) {

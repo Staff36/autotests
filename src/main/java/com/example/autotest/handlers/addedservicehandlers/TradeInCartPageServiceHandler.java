@@ -2,9 +2,7 @@ package com.example.autotest.handlers.addedservicehandlers;
 
 import static com.example.autotest.util.JsUtil.openNewTab;
 import static com.example.autotest.util.JsUtil.waitForPageLoaded;
-import static com.example.autotest.util.WebElementUtil.getElementIfAvailable;
-import static com.example.autotest.util.WebElementUtil.waitClickable;
-import static com.example.autotest.util.WebElementUtil.waitForTime;
+import static com.example.autotest.util.WebElementUtil.*;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -65,8 +63,7 @@ public class TradeInCartPageServiceHandler implements AddedServiceHandler {
     public StepResult handleAddedService(final WebDriver webDriver, final CaseConfig caseConfig, final AddedService addedService) {
         StepResult stepResult = new StepResult(this.getClass().getSimpleName(), caseConfig);
         WebElement addTradeInBtn = waitClickable(webDriver, String.format(ADD_TRADE_IN_BTN, addedService.getEntrySku()));
-        new Actions(webDriver).moveToElement(addTradeInBtn).perform();
-        addTradeInBtn.click();
+        moveAndClick(webDriver, addTradeInBtn);
         waitForTime(1000, caseConfig.getName());
         template.convertAndSend("/topic/execution", new CaseExecutionDto(caseConfig.getName(), "TradeIn- handling popup"));
         ExpectedCondition<Boolean> href = ExpectedConditions.attributeContains(By.xpath(LINK), "href", "https://ts3.tki.ltd/");
@@ -77,8 +74,7 @@ public class TradeInCartPageServiceHandler implements AddedServiceHandler {
         boolean isLinkSuccessfull = false;
         for (int i = 0; i < 5; i++) {
             try {
-                new Actions(webDriver).moveToElement(link).perform();
-                link.click();
+                moveAndClick(webDriver, link);
                 isLinkSuccessfull = true;
                 break;
             } catch (ElementClickInterceptedException e) {

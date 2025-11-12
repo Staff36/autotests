@@ -1,10 +1,7 @@
 package com.example.autotest.handlers.stephandlers;
 
 import static com.example.autotest.util.JsUtil.waitForPageLoaded;
-import static com.example.autotest.util.WebElementUtil.doActionWithRetry;
-import static com.example.autotest.util.WebElementUtil.getElementIfAvailable;
-import static com.example.autotest.util.WebElementUtil.waitClickable;
-import static com.example.autotest.util.WebElementUtil.waitForTime;
+import static com.example.autotest.util.WebElementUtil.*;
 
 import jakarta.annotation.PostConstruct;
 import lombok.RequiredArgsConstructor;
@@ -102,8 +99,7 @@ public class CheckoutDeliveryPageStepHandler implements StepHandler {
             boolean isConsentChecked = consent.getAttribute("class").contains("mdc-checkbox--selected");
             if (!isConsentChecked) {
                 try {
-                    new Actions(webDriver).moveToElement(consent).perform();
-                    consent.click();
+                    moveAndClick(webDriver, consent);
                     waitForTime(1000, caseConfig.getName());
                     success = true;
                     break;

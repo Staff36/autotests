@@ -2,8 +2,7 @@ package com.example.autotest.handlers.stephandlers;
 
 import static com.example.autotest.util.JsUtil.displayAlertAndWaitForCustomer;
 import static com.example.autotest.util.JsUtil.waitForPageLoaded;
-import static com.example.autotest.util.WebElementUtil.getElementIfAvailable;
-import static com.example.autotest.util.WebElementUtil.waitClickable;
+import static com.example.autotest.util.WebElementUtil.*;
 
 import java.time.Duration;
 import java.time.temporal.ChronoUnit;
@@ -42,12 +41,9 @@ public class MultistoreLoginStepHandler implements StepHandler {
         WebElement consent = waitClickable(webDriver, CONSENT);
         WebElement selectedTemplate = getElementIfAvailable(webDriver, CONSENT_SELECTED, 4, caseConfig.getName());
         if (Objects.isNull(selectedTemplate)) {
-            new Actions(webDriver).moveToElement(consent).perform();
-            consent.click();
+            moveAndClick(webDriver, consent);
         }
-        WebElement loginBtn = waitClickable(webDriver, LOGIN_BTN);
-        new Actions(webDriver).moveToElement(consent).perform();
-        loginBtn.click();
+        moveAndClick(webDriver, waitClickable(webDriver, LOGIN_BTN));
         new WebDriverWait(webDriver, Duration.of(4, ChronoUnit.MINUTES)).until(ExpectedConditions.urlContains(ACCOUNT_SAMSUNG_COM_URL));
         boolean isCustomerCloseAlert = displayAlertAndWaitForCustomer(webDriver, "Требуется авторизация", 120, caseConfig.getName());
         if (!isCustomerCloseAlert) {

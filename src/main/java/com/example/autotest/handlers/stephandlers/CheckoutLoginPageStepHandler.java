@@ -2,9 +2,7 @@ package com.example.autotest.handlers.stephandlers;
 
 import static com.example.autotest.util.JsUtil.displayAlertAndWaitForCustomer;
 import static com.example.autotest.util.JsUtil.waitForPageLoaded;
-import static com.example.autotest.util.WebElementUtil.doActionWithRetry;
-import static com.example.autotest.util.WebElementUtil.waitClickable;
-import static com.example.autotest.util.WebElementUtil.waitForTime;
+import static com.example.autotest.util.WebElementUtil.*;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -58,8 +56,7 @@ public class CheckoutLoginPageStepHandler implements StepHandler {
 
             boolean result = doActionWithRetry(5, caseConfig, (config) -> {
                 WebElement nextBtn = waitClickable(webDriver, GUEST_NEXT);
-                new Actions(webDriver).moveToElement(nextBtn).perform();
-                nextBtn.click();
+                moveAndClick(webDriver, nextBtn);
                 return true;
             });
             stepResult.setSuccess(result);

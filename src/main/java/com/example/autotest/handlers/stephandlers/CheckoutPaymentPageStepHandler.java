@@ -1,9 +1,5 @@
 package com.example.autotest.handlers.stephandlers;
 
-import static com.example.autotest.util.WebElementUtil.getElementIfAvailable;
-import static com.example.autotest.util.WebElementUtil.waitClickable;
-import static com.example.autotest.util.WebElementUtil.waitForTime;
-
 import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
 import lombok.extern.slf4j.Slf4j;
@@ -28,6 +24,8 @@ import com.example.autotest.dto.PaymentModeInfo;
 import com.example.autotest.dto.StepResult;
 import com.example.autotest.handlers.StepHandler;
 import com.example.autotest.services.ApplicationConfigService;
+
+import static com.example.autotest.util.WebElementUtil.*;
 
 @Slf4j
 @Component
@@ -103,8 +101,7 @@ public class CheckoutPaymentPageStepHandler implements StepHandler {
                 webElement.click();
             } catch (ElementClickInterceptedException e) {
                 log.info("[{}]: Element [{}] click intercepted", caseConfig.getName(), paymentModeBlock);
-                new Actions(webDriver).moveToElement(webElement).perform();
-                webElement.click();
+                moveAndClick(webDriver, webElement);
             }
             waitClickable(webDriver, PAY_BTN);
             waitForTime(2000, caseConfig.getName());

@@ -14,6 +14,7 @@ import org.openqa.selenium.interactions.Actions;
 import org.springframework.stereotype.Component;
 
 import static com.example.autotest.util.WebElementUtil.*;
+import static com.example.autotest.util.WebElementUtil.moveAndClick;
 
 @Slf4j
 @Component
@@ -35,8 +36,7 @@ public class TradeUpCartPageServiceHandler implements AddedServiceHandler {
     public StepResult handleAddedService(final WebDriver webDriver, final CaseConfig caseConfig, final AddedService addedService) {
         StepResult stepResult = new StepResult(this.getClass().getSimpleName(), caseConfig);
         WebElement tradeUpBtn = waitClickable(webDriver, String.format(ADD_TRADE_UP_BTN, addedService.getEntrySku()));
-        new Actions(webDriver).moveToElement(tradeUpBtn).perform();
-        tradeUpBtn.click();
+        moveAndClick(webDriver, tradeUpBtn);
         waitForTime(2000L, caseConfig.getName());
         handleDropDown(addedService.getSize(), webDriver, caseConfig);
         handleDropDown(addedService.getBrand(), webDriver, caseConfig);
@@ -52,9 +52,7 @@ public class TradeUpCartPageServiceHandler implements AddedServiceHandler {
     }
 
     private static void clickBtn(WebDriver webDriver, String path) {
-        WebElement nextModal = waitClickable(webDriver, path);
-        new Actions(webDriver).moveToElement(nextModal).perform();
-        nextModal.click();
+        moveAndClick(webDriver, waitClickable(webDriver, path));
     }
 
     private void handleDropDown(String value, WebDriver webDriver, CaseConfig caseConfig) {
@@ -66,8 +64,7 @@ public class TradeUpCartPageServiceHandler implements AddedServiceHandler {
             doActionWithRetry(3, caseConfig, config -> {
                 final String sizePath = String.format(TYPE_ELEMENT, value);
                 WebElement li = waitClickable(webDriver, sizePath);
-                new Actions(webDriver).moveToElement(li).perform();
-                li.click();
+                moveAndClick(webDriver, li);
                 return true;
             });
         }

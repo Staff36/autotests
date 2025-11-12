@@ -10,4 +10,5 @@ public class ApplicationConfig {
     private Map<String, CustomerInfo> customers;
     private List<PaymentModeInfo> paymentModes;
     private List<CaseConfig> cases;
+    private List<CityDto> cities;
 }
