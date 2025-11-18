@@ -1,28 +1,25 @@
 package com.example.autotest.controller;
 
-import lombok.RequiredArgsConstructor;
-
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
+import com.example.autotest.dto.CaseConfig;
+import com.example.autotest.dto.CaseExecutionDto;
+import com.example.autotest.dto.CaseResultDto;
+import com.example.autotest.services.ApplicationConfigService;
+import com.example.autotest.services.CaseService;
 import org.apache.commons.collections4.CollectionUtils;
-import org.checkerframework.checker.units.qual.A;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.messaging.handler.annotation.MessageMapping;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.stereotype.Controller;
 
-import com.example.autotest.dto.CaseConfig;
-import com.example.autotest.dto.CaseExecutionDto;
-import com.example.autotest.dto.CaseResultDto;
-import com.example.autotest.services.ApplicationConfigService;
-import com.example.autotest.services.CaseService;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 @Controller
 public class WebSocketController {
+    public static final String PREPARE_EXECUTION = "Preparing execution";
     @Autowired
     @Qualifier(value = "applicationConfigServiceImpl")
     private ApplicationConfigService applicationContext;
@@ -54,10 +51,9 @@ public class WebSocketController {
                 template.convertAndSend("/topic/cases", caseResultDto);
             }
         }
-        
+
         List<CaseConfig> others = cases.get("others");
         if (CollectionUtils.isNotEmpty(others)) {
-            // caseService.executeCasesMultiThread(others, 1);
             caseService.executeCases(others, false);
         }
         List<CaseConfig> registered = cases.get("registered");
@@ -66,4 +62,11 @@ public class WebSocketController {
         }
         return "Received cases";
     }
+
+    @MessageMapping("/marketplace")
+    public String sendMarketplaceState() {
+        template.convertAndSend("/topic/marketplaces", PREPARE_EXECUTION);
+        return PREPARE_EXECUTION;
+    }
+
 }

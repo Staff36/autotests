@@ -4,7 +4,6 @@ let executeButton = null;
 let stompClient = null;
 let isModalOpened = false;
 window.onload = function () {
-    // closeModal();
     getCases();
 }
 
@@ -58,6 +57,28 @@ function subscribeExecution() {
             resultElement.appendChild(document.createTextNode(result));
         }
     });
+}
+
+function subscribeMarketplaceExecution(element) {
+    if (!stompClient) {
+        stompClient = new StompJs.Client({
+            brokerURL: 'ws://localhost:9999/websocket'
+        });
+    }
+    stompClient.activate();
+    stompClient.onConnect = (frame) => {
+        stompClient.publish({
+            destination: "/app/marketplace",
+        });
+        stompClient.subscribe('/topic/marketplaces', (marketplaceResult) => {
+            if (element.lastChild !== null) {
+                element.lastChild.remove();
+            }
+            element.appendChild(document.createTextNode(marketplaceResult.body));
+        });
+    };
+
+
 }
 
 function connect(casesToExecute) {
@@ -163,7 +184,6 @@ function tableCreate(casesData) {
     addTableCell(headTr, 'th', 'Services');
     addTableCell(headTr, 'th', 'Result');
     addTableCell(headTr, 'th', 'Progress');
-    addTableCell(headTr, 'th', 'Actions');
     thead.appendChild(headTr);
     tbl.appendChild(thead);
     const tbdy = document.createElement('tbody');
@@ -186,14 +206,14 @@ function tableCreate(casesData) {
         addTableCell(tr, 'td', getAddedServiceLabelForCase(cases[i]));
         addTableCellWithId(tr, 'td', '-', cases[i].name + '-result');
         addTableCellWithId(tr, 'td', '-', cases[i].name + '-progress');
-        let actionsCell = document.createElement('td');
-        actionsCell.setAttribute('class', 'cell');
-        let setupCase = document.createElement('img');
-        setupCase.setAttribute('src', 'http://localhost:9999/static/setup.png')
-        setupCase.setAttribute('onClick', "openModal('add-case', '" + cases[i].name + "')");
-        setupCase.setAttribute('class', 'setup-btn')
-        actionsCell.appendChild(setupCase);
-        tr.appendChild(actionsCell);
+        // let actionsCell = document.createElement('td');
+        // actionsCell.setAttribute('class', 'cell');
+        // let setupCase = document.createElement('img');
+        // setupCase.setAttribute('src', 'http://localhost:9999/static/setup.png')
+        // setupCase.setAttribute('onClick', "openModal('add-case', '" + cases[i].name + "')");
+        // setupCase.setAttribute('class', 'setup-btn')
+        // actionsCell.appendChild(setupCase);
+        // tr.appendChild(actionsCell);
         tbdy.appendChild(tr);
         
     }
@@ -342,6 +362,8 @@ function openModal(type, name) {
         buildAddCasePopup(name)
     } else if (type == 'setup-case') {
         buildSetupCasePopup(name);
+    } else if (type === 'marketplaces') {
+        buildMarketplacePopup(name)
     }
 }
 
@@ -480,9 +502,43 @@ function buildSetupCasePopup(caseName) {
         } else {
             clearPopup();
             document.getElementById('popup-header').innerHTML = 'Setup case: ' + caseName;
-            
+
         }
-        
+
     });
 }
 
+function buildMarketplacePopup(caseName) {
+    clearPopup();
+    let popupBody = document.getElementById('popup-body');
+    let executionElement = document.createElement('div');
+    executionElement.setAttribute('id', 'marketplace-execution');
+    executionElement.setAttribute('style', 'display: flex; flex-direction: column; justify-self: center;');
+    subscribeMarketplaceExecution(executionElement)
+
+    let spinner = document.createElement('img');
+    spinner.setAttribute('src', 'http://localhost:9999/static/spinner.gif')
+    spinner.width = 100;
+    spinner.height = 100;
+    spinner.alt = 'loading';
+    spinner.setAttribute('style', 'display: flex; flex-direction: column; justify-self: center;');
+    popupBody.appendChild(spinner);
+    popupBody.appendChild(executionElement);
+
+    getJson('http://localhost:9999/marketplaces', function (status, data) {
+        while (popupBody.lastChild != null) {
+            popupBody.lastChild.remove();
+        }
+        if (status !== 200) {
+            popupBody.innerHTML = '<div style="color:red; width: 100%; text-align: center">Request error</div>';
+        } else {
+
+            document.getElementById('popup-header').innerHTML = 'Marketplaces: ';
+            popupBody.innerHTML = '<div style="margin-left: 20px; display: flex; flex-direction: column;">' +
+                '   <div>Halyk: ' + data.Halyk + ' products available</div>' +
+                '   <div>Kaspi: ' + data.Kaspi + ' products available</div>' +
+                '</div>';
+        }
+
+    });
+}

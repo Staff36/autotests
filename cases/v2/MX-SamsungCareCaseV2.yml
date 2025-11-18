@@ -1,0 +1,28 @@
+
+name: SimpleCase_GUEST
+lang:
+  - kz_ru
+  - kz_kz
+view:
+  - desktop
+  - mobile
+customerIds:
+  - guest
+  - registered
+clearCookies: false
+paymentMode: kz-halykePayPaymentMode
+deliveryMode: kz-small-other-cities
+productsToCart:
+  - sku: SM-F966BDBCSKZ
+    qty: 1
+addedServices:
+  - type: SAMSUNG_CARE
+    entrySku: SM-F966BDBCSKZ
+steps:
+  - addToCart
+  - moveToCart
+  - cart
+  - checkoutLogin
+  - checkoutCustomerInfo
+  - checkoutDelivery
+  - checkoutPayment 

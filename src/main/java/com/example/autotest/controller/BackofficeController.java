@@ -1,11 +1,13 @@
 package com.example.autotest.controller;
 
+import com.example.autotest.services.MarketplaceValidationService;
 import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
 
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
 
 import org.apache.commons.lang3.time.DateUtils;
 import org.apache.poi.ss.usermodel.DateUtil;
@@ -32,6 +34,8 @@ public class BackofficeController {
     private ApplicationConfigService applicationConfigService;
     @Autowired
     private LogService logService;
+    @Autowired
+    private MarketplaceValidationService marketplaceValidationService;
     
     @GetMapping("/main")
     public String getMainPage() {
@@ -77,5 +81,11 @@ public class BackofficeController {
     public String   reinitialize() {
         applicationConfigService.reloadConfig();
         return "OK";
+    }
+
+    @GetMapping("/marketplaces")
+    @ResponseBody
+    public Map<String, String> getMarketplaceProductsCount() {
+         return marketplaceValidationService.getProductsCountInMarketplaces();
     }
 }

@@ -1,5 +1,6 @@
 package com.example.autotest.services.impl;
 
+import com.example.autotest.dto.CaseConfigV2;
 import com.example.autotest.dto.CityDto;
 import jakarta.annotation.PostConstruct;
 import lombok.RequiredArgsConstructor;
@@ -18,6 +19,7 @@ import java.util.stream.Stream;
 
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.collections4.MapUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.support.DefaultSingletonBeanRegistry;
 import org.springframework.context.ApplicationContext;
 import org.springframework.stereotype.Component;
@@ -41,6 +43,7 @@ import com.example.autotest.services.ApplicationConfigService;
 public class ApplicationConfigServiceImpl implements ApplicationConfigService {
 
     public static final String CASES = "cases";
+    public static final String CASES_V2 = "cases/v2";
     private ApplicationConfig applicationConfig;
     
     @PostConstruct
@@ -86,9 +89,58 @@ public class ApplicationConfigServiceImpl implements ApplicationConfigService {
                 }
             }
         }
+        initConfigsV2(config);
         applicationConfig = config;
     }
-    
+
+    @SneakyThrows
+    private void initConfigsV2(ApplicationConfig config) {
+        File directory = new File(CASES_V2);
+        List<CaseConfig> caseConfigsV2 = new ArrayList<>();
+        if (directory.isDirectory() && Objects.nonNull(directory.listFiles())) {
+            List<File> list = Arrays.stream(directory.listFiles()).toList();
+            log.info("Files V2 count {}", list.size());
+            for (File file : list) {
+                try (InputStream inputStream = new FileInputStream(file)) {
+                    String fileName = file.getName();
+                    if (fileName.toLowerCase().contains("case") && fileName.endsWith(".yml")) {
+                        Yaml yaml = new Yaml(new Constructor(CaseConfigV2.class, new LoaderOptions()));
+                        CaseConfigV2 caseConfigV2 = yaml.load(inputStream);
+                        caseConfigV2.setName(fileName.replace(".yml", StringUtils.EMPTY));
+                        for (String lang : caseConfigV2.getLang()) {
+                            for (String customerId : caseConfigV2.getCustomerIds()) {
+                                caseConfigV2.getView().stream()
+                                        .map(view -> convertCaseV2ToV1(lang, view, customerId, caseConfigV2))
+                                        .forEach(caseConfigsV2::add);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        config.getCases().addAll(caseConfigsV2);
+    }
+
+    private static CaseConfig convertCaseV2ToV1(String lang, String view, String customerId, CaseConfigV2 caseConfigV2) {
+        CaseConfig caseConfigV1 = new CaseConfig();
+        caseConfigV1.setName(caseConfigV2.getName() + "-" + lang + "-" + view);
+        caseConfigV1.setLang(lang);
+        caseConfigV1.setView(view);
+        caseConfigV1.setSteps(caseConfigV2.getSteps());
+        caseConfigV1.setValidations(caseConfigV2.getValidations());
+        caseConfigV1.setClearCookies(caseConfigV2.getClearCookies());
+        caseConfigV1.setCustomerId(customerId);
+        caseConfigV1.setPaymentMode(caseConfigV2.getPaymentMode());
+        caseConfigV1.setMultistore(caseConfigV2.getMultistore());
+        caseConfigV1.setProductsToCart(caseConfigV2.getProductsToCart());
+        caseConfigV1.setAddedServices(caseConfigV2.getAddedServices());
+        caseConfigV1.setValuesToValidate(caseConfigV2.getValuesToValidate());
+        caseConfigV1.setDeliveryMode(caseConfigV2.getDeliveryMode());
+        caseConfigV1.setCitiesValidationRequired(caseConfigV2.isCitiesValidationRequired());
+        caseConfigV1.setCustomerLoggedIn(caseConfigV2.isCustomerLoggedIn());
+        return caseConfigV1;
+    }
+
     @Override
     public List<CaseConfig> getCases() {
         return CollectionUtils.emptyIfNull(applicationConfig.getCases()).stream()

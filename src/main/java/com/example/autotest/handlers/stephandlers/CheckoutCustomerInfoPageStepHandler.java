@@ -152,7 +152,11 @@ public class CheckoutCustomerInfoPageStepHandler extends AbstractStepHandler {
         Map<String, List<String>> result = new HashMap<>();
         result.put(SHOULD_DISPLAYED, new ArrayList<>());
         result.put(SHOULD_HIDED, new ArrayList<>());
-        Set<String> reference = applicationConfigService.getCities(isCaseContainsTradeIn).stream().map(CityDto::getName).collect(Collectors.toSet());
+        Set<String> reference = applicationConfigService.getCities(isCaseContainsTradeIn).stream()
+                .map(CityDto::getName)
+                .map(name -> name.get(caseConfig.getLang()))
+                .filter(StringUtils::isNoneBlank)
+                .collect(Collectors.toSet());
         for (String city : availableCities) {
             boolean removed = reference.remove(city);
             if (!removed) {
