@@ -185,11 +185,12 @@ public class CheckoutCustomerInfoPageStepHandler extends AbstractStepHandler {
     }
 
     private static void selectCity(final WebDriver webDriver, final CustomerInfo customer, CaseConfig caseConfig) {
-        WebElement filledTown = getElementIfAvailable(webDriver, String.format(FILLED_TOWN, customer.getCity()), 1, caseConfig.getName());
+        final String city = customer.getCity().get(caseConfig.getLang());
+        final WebElement filledTown = getElementIfAvailable(webDriver, String.format(FILLED_TOWN, city), 1, caseConfig.getName());
         if (Objects.isNull(filledTown)) {
             doActionWithRetry(5, caseConfig, config -> {
                 moveAndClick(webDriver, waitClickable(webDriver, TOWN_LIST));
-                WebElement selectedTown = waitClickable(webDriver, String.format(SELECTED_OPTION, customer.getCity().get(caseConfig.getLang())));
+                WebElement selectedTown = waitClickable(webDriver, String.format(SELECTED_OPTION, city));
                 moveAndClick(webDriver, selectedTown);
                 return true;
             });

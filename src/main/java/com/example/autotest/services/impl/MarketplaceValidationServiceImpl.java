@@ -9,13 +9,11 @@ import org.apache.commons.lang3.StringUtils;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestTemplate;
 
-import java.time.Duration;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
@@ -66,7 +64,7 @@ public class MarketplaceValidationServiceImpl implements MarketplaceValidationSe
         return result;
     }
 
-    private static String getProductsCount(WebDriver webDriver, String xPath, String marketplace) {
+    private static String getProductsCount(final WebDriver webDriver, final String xPath, final String marketplace) {
         if (KASPI.equalsIgnoreCase(marketplace) && isPageLoaded(webDriver)) {
             waitForTime(2000L, marketplace);
             WebElement city = getElementIfAvailable(webDriver, "//a[@data-city-id='710000000']", 3, marketplace);
