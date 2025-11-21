@@ -35,7 +35,7 @@ public class TradeUpCartPageServiceHandler implements AddedServiceHandler {
     @Override
     public StepResult handleAddedService(final WebDriver webDriver, final CaseConfig caseConfig, final AddedService addedService) {
         StepResult stepResult = new StepResult(this.getClass().getSimpleName(), caseConfig);
-        WebElement tradeUpBtn = waitClickable(webDriver, String.format(ADD_TRADE_UP_BTN, addedService.getEntrySku()));
+        WebElement tradeUpBtn = waitClickable(webDriver, String.format(ADD_TRADE_UP_BTN, addedService.getEntrySku()), 5);
         moveAndClick(webDriver, tradeUpBtn);
         waitForTime(2000L, caseConfig.getName());
         handleDropDown(addedService.getSize(), webDriver, caseConfig);

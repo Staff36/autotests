@@ -116,7 +116,7 @@ cities:
     tradeInEnabled: true
   - name:
       kz_kz: 
-      kz_ru: Талдыкорган
+      kz_ru: Талды-Курган
     code: KZ-ALM
     tradeInEnabled: true
   - name:
@@ -186,7 +186,7 @@ cities:
     tradeInEnabled: true
   - name:
       kz_kz: 
-      kz_ru: Ушконыр (Шамалган)
+      kz_ru: Шамалган
     code: KZ-ALM47
     tradeInEnabled: true
   - name:
@@ -231,7 +231,7 @@ cities:
     tradeInEnabled: true
   - name:
       kz_kz: 
-      kz_ru: КазЦИК
+      kz_ru: Аскар Токпанов
     code: KZ-ALM14
     tradeInEnabled: true
   - name:
@@ -311,7 +311,7 @@ cities:
     tradeInEnabled: true
   - name:
       kz_kz: 
-      kz_ru: Отеген Батыр
+      kz_ru: Отеген-Батыр
     code: KZ-ALM30
     tradeInEnabled: true
   - name:
@@ -471,7 +471,7 @@ cities:
     tradeInEnabled: true
   - name:
       kz_kz: 
-      kz_ru: Зашаған
+      kz_ru: Зачаганск
     code: KZ-ZAP2
     tradeInEnabled: true
   - name:
@@ -491,7 +491,7 @@ cities:
     tradeInEnabled: true
   - name:
       kz_kz: 
-      kz_ru: Караганды
+      kz_ru: Караганда
     code: KZ-KAR4
     tradeInEnabled: true
   - name:
@@ -571,7 +571,7 @@ cities:
     tradeInEnabled: true
   - name:
       kz_kz: 
-      kz_ru: Байконыр
+      kz_ru: Байконур
     code: KZ-KZY2
     tradeInEnabled: true
   - name:

@@ -10,6 +10,7 @@ customerIds:
   - guest
   - registered
 clearCookies: false
+citiesValidationRequired: true
 paymentMode: kz-halykePayPaymentMode
 deliveryMode: kz-small-other-cities
 productsToCart:

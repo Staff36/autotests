@@ -128,12 +128,11 @@ public class CheckoutCustomerInfoPageStepHandler extends AbstractStepHandler {
 
     private static void waitWhileCityListWillBeUpdated(WebDriver webDriver, CaseConfig caseConfig, String selectedCity) {
         if (selectedCity != null) {
-            for (int attempt = 0; attempt < 7; attempt++) {
-                WebElement city = getElementIfAvailable(webDriver, String.format(TOWN_LABEL, selectedCity), 200, TimeUnit.MILLISECONDS, caseConfig.getName());
+            for (int attempt = 0; attempt < 21; attempt++) {
+                WebElement city = getElementIfAvailable(webDriver, String.format(TOWN_LABEL, selectedCity), 100, TimeUnit.MILLISECONDS, caseConfig.getName());
                 if (city == null) {
                     break;
                 }
-                waitForTime(500, caseConfig.getName());
             }
         }
     }
