@@ -29,6 +29,7 @@ import com.example.autotest.services.ApplicationConfigService;
 
 @Slf4j
 @Component
+@RequiredArgsConstructor
 public class CheckoutLoginPageStepHandler implements StepHandler {
     public static final String ACCOUNT_SAMSUNG_COM_URL = "account.samsung.com";
     @Value("${target.host}")
@@ -36,8 +37,7 @@ public class CheckoutLoginPageStepHandler implements StepHandler {
     private static final String LOGIN_NEXT = "//button[@data-an-tr='account-login' and @data-an-la='samsung account']";
     private static final String GUEST_NEXT = "//button[@data-an-tr='account-login' and @data-an-la='guest']";
     private static final String NEXT_STEP_URL = "/checkout/one";
-    @Autowired
-    private ApplicationConfigService applicationConfigServiceImpl;
+    private final ApplicationConfigService applicationConfigServiceImpl;
 
     @Override
     public StepResult handleStep(final WebDriver webDriver, final CaseConfig caseConfig) {
@@ -54,7 +54,7 @@ public class CheckoutLoginPageStepHandler implements StepHandler {
             new WebDriverWait(webDriver, Duration.of(20, ChronoUnit.SECONDS)).until(ExpectedConditions.elementToBeClickable(By.id("mat-input-serverApp1")))
                     .sendKeys(customer.getEmail());
 
-            boolean result = doActionWithRetry(5, caseConfig, (config) -> {
+            boolean result = doActionWithRetry(5, caseConfig, config -> {
                 WebElement nextBtn = waitClickable(webDriver, GUEST_NEXT);
                 moveAndClick(webDriver, nextBtn);
                 return true;

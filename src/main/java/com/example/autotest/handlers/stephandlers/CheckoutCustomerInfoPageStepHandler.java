@@ -1,12 +1,12 @@
 package com.example.autotest.handlers.stephandlers;
 
-import static com.example.autotest.util.JsUtil.waitForPageLoaded;
-import static com.example.autotest.util.WebElementUtil.*;
-import static com.example.autotest.util.WebElementUtil.doActionWithRetry;
-
+import com.example.autotest.dto.CaseConfig;
 import com.example.autotest.dto.CityDto;
+import com.example.autotest.dto.CustomerInfo;
+import com.example.autotest.dto.StepResult;
+import com.example.autotest.services.ApplicationConfigService;
+import com.example.autotest.services.ValidationService;
 import lombok.extern.slf4j.Slf4j;
-
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.openqa.selenium.By;
@@ -14,12 +14,6 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Component;
-
-import com.example.autotest.dto.CaseConfig;
-import com.example.autotest.dto.CustomerInfo;
-import com.example.autotest.dto.StepResult;
-import com.example.autotest.services.ApplicationConfigService;
-import com.example.autotest.services.ValidationService;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -30,6 +24,9 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
+
+import static com.example.autotest.util.JsUtil.waitForPageLoaded;
+import static com.example.autotest.util.WebElementUtil.*;
 
 @Slf4j
 @Component
@@ -96,7 +93,7 @@ public class CheckoutCustomerInfoPageStepHandler extends AbstractStepHandler {
 
     private Map<String, List<String>> validateCities(WebDriver webDriver, CaseConfig caseConfig) {
         List<String> availableCities = new ArrayList<>();
-        doActionWithRetry(3, caseConfig, (config) -> {
+        doActionWithRetry(3, caseConfig, config -> {
             moveAndClick(webDriver, waitClickable(webDriver, REGION_LIST));
             return true;
         });
@@ -105,7 +102,7 @@ public class CheckoutCustomerInfoPageStepHandler extends AbstractStepHandler {
         for (int regionIndex = 0; regionIndex < regionsCount; regionIndex++) {
             selectRegionByIndex(webDriver, caseConfig, regionIndex);
             waitWhileCityListWillBeUpdated(webDriver, caseConfig, selectedCity);
-            doActionWithRetry(3, caseConfig, (config) -> {
+            doActionWithRetry(3, caseConfig, config -> {
                 moveAndClick(webDriver, waitClickable(webDriver, TOWN_LIST));
                 return true;
             });
@@ -138,7 +135,7 @@ public class CheckoutCustomerInfoPageStepHandler extends AbstractStepHandler {
     }
 
     private static void selectRegionByIndex(WebDriver webDriver, CaseConfig caseConfig, int regionIndex) {
-        doActionWithRetry(3, caseConfig, (config) -> {
+        doActionWithRetry(3, caseConfig, config -> {
             moveAndClick(webDriver, waitClickable(webDriver, REGION_LIST));
             return true;
         });
@@ -169,11 +166,11 @@ public class CheckoutCustomerInfoPageStepHandler extends AbstractStepHandler {
     private static void selectRegion(WebDriver webDriver, CaseConfig caseConfig, CustomerInfo customer) {
         WebElement filledRegion = getElementIfAvailable(webDriver, String.format(FILLED_REGION, customer.getRegion().get(caseConfig.getLang())), 1, caseConfig.getName());
         if (Objects.isNull(filledRegion)) {
-            doActionWithRetry(3, caseConfig, (config) -> {
+            doActionWithRetry(3, caseConfig, config -> {
                 moveAndClick(webDriver, waitClickable(webDriver, REGION_LIST));
                 return true;
             });
-            doActionWithRetry(3, caseConfig, (config) -> {
+            doActionWithRetry(3, caseConfig, config -> {
                 WebElement selectedRegion = waitClickable(webDriver,
                         String.format(SELECTED_OPTION, customer.getRegion().get(caseConfig.getLang())));
                 moveAndClick(webDriver, selectedRegion);

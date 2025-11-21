@@ -49,7 +49,6 @@ public class CartPageStepHandler extends AbstractStepHandler {
     private static final String SAMSUNG_CARE = "SAMSUNG_CARE";
     private static final String INSTALLATION = "INSTALLATION";
     private static final String LOGGED_IN_BTN = "//div[contains(@class, 'loggedInUser')]//button[@data-an-la='login']";
-    private static final String RECOMMENDED_PRODUCTS = "//app-product-buy-now//button[@data-an-la='add to cart']";
     private static final String GNB_LEVEL_1 = "//ul[@class='nav-level1-wrapper']//li[contains(@class, 'nav-level1')]";
     private final AddedServiceHandler tradeInCartPageServiceHandler;
     private final AddedServiceHandler samsungCareCartPageServiceHandler;
@@ -90,7 +89,7 @@ public class CartPageStepHandler extends AbstractStepHandler {
     @Override
     protected void moveToNextStep(final WebDriver webDriver, final CaseConfig caseConfig, final StepResult stepResult)
             throws RuntimeException {
-        doActionWithRetry(4, caseConfig, (config) -> {
+        doActionWithRetry(4, caseConfig, config -> {
             WebElement nextStep = getNextStepButton(webDriver, caseConfig);
             moveAndClick(webDriver, nextStep);
             return true;
