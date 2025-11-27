@@ -10,6 +10,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.openqa.selenium.By;
+import org.openqa.selenium.ElementClickInterceptedException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.springframework.beans.factory.annotation.Qualifier;
@@ -47,6 +48,7 @@ public class CheckoutCustomerInfoPageStepHandler extends AbstractStepHandler {
     public static final String SHOULD_DISPLAYED = "SHOULD_DISPLAYED";
     public static final String SHOULD_HIDED = "SHOULD_HIDED";
     private static final String TOWN_LABEL = "//mat-select[@name='town']//span[contains(text(), '%s')]";
+    private static final String BACK_DROP = "//div[@class='cdk-overlay-backdrop cdk-overlay-transparent-backdrop cdk-overlay-backdrop-showing']";
     private final ApplicationConfigService applicationConfigService;
 
     public CheckoutCustomerInfoPageStepHandler(final ValidationService validationService,
@@ -106,7 +108,7 @@ public class CheckoutCustomerInfoPageStepHandler extends AbstractStepHandler {
                 moveAndClick(webDriver, waitClickable(webDriver, TOWN_LIST));
                 return true;
             });
-            Collection<WebElement> cities = CollectionUtils.emptyIfNull(webDriver.findElements(By.xpath(ALL_OPTIONS)));
+            Collection<WebElement> cities = getElementsIfAvailable(webDriver, ALL_OPTIONS, 5, TimeUnit.SECONDS, caseConfig.getName());
             if (!cities.isEmpty()) {
                 cities.stream()
                         .map(WebElement::getText)
@@ -116,6 +118,15 @@ public class CheckoutCustomerInfoPageStepHandler extends AbstractStepHandler {
                 WebElement first = cities.iterator().next();
                 selectedCity = first.getText();
                 moveAndClick(webDriver, first);
+            } else {
+                try {
+                    WebElement backDrop = getElementIfAvailable(webDriver, BACK_DROP, 200, TimeUnit.MILLISECONDS, caseConfig.getName());
+                    if (backDrop != null) {
+                        moveAndClick(webDriver, backDrop);
+                    }
+                } catch (ElementClickInterceptedException e) {
+                    log.warn("[{}] Backdrop not found", caseConfig.getName());
+                }
             }
         }
         log.info("Available cities: {}", availableCities);

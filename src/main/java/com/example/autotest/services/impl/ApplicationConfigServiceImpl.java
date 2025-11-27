@@ -10,9 +10,11 @@ import lombok.extern.slf4j.Slf4j;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileWriter;
+import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 import java.util.stream.Stream;
@@ -57,7 +59,7 @@ public class ApplicationConfigServiceImpl implements ApplicationConfigService {
         List<CaseConfig> caseConfigs = new ArrayList<>();
         config.setCases(caseConfigs);
         File directory = new File(CASES);
-        if (directory.isDirectory() && Objects.nonNull(directory.listFiles())) {
+        if (isDirectoryContainsFiles(directory)) {
             List<File> list = Arrays.stream(directory.listFiles()).toList();
             log.info("Files count {}", list.size());
             for (File file : list) {
@@ -97,33 +99,51 @@ public class ApplicationConfigServiceImpl implements ApplicationConfigService {
     private void initConfigsV2(ApplicationConfig config) {
         File directory = new File(CASES_V2);
         List<CaseConfig> caseConfigsV2 = new ArrayList<>();
-        if (directory.isDirectory() && Objects.nonNull(directory.listFiles())) {
+        if (isDirectoryContainsFiles(directory)) {
             List<File> list = Arrays.stream(directory.listFiles()).toList();
             log.info("Files V2 count {}", list.size());
             for (File file : list) {
-                try (InputStream inputStream = new FileInputStream(file)) {
-                    String fileName = file.getName();
-                    if (fileName.toLowerCase().contains("case") && fileName.endsWith(".yml")) {
-                        Yaml yaml = new Yaml(new Constructor(CaseConfigV2.class, new LoaderOptions()));
-                        CaseConfigV2 caseConfigV2 = yaml.load(inputStream);
-                        caseConfigV2.setName(fileName.replace(".yml", StringUtils.EMPTY));
-                        for (String lang : caseConfigV2.getLang()) {
-                            for (String customerId : caseConfigV2.getCustomerIds()) {
-                                caseConfigV2.getView().stream()
-                                        .map(view -> convertCaseV2ToV1(lang, view, customerId, caseConfigV2))
-                                        .forEach(caseConfigsV2::add);
-                            }
-                        }
-                    }
-                }
+                caseConfigsV2.addAll(convertFileToListOfCases(file));
             }
         }
         config.getCases().addAll(caseConfigsV2);
     }
 
+    private static List<CaseConfig> convertFileToListOfCases(File file) throws IOException {
+        List<CaseConfig> cases =  new ArrayList<>();
+        try (InputStream inputStream = new FileInputStream(file)) {
+            String fileName = file.getName();
+            if (isCaseFileName(fileName)) {
+                Yaml yaml = new Yaml(new Constructor(CaseConfigV2.class, new LoaderOptions()));
+                CaseConfigV2 caseConfigV2 = yaml.load(inputStream);
+                caseConfigV2.setName(fileName.replace(".yml", StringUtils.EMPTY));
+                for (String lang : caseConfigV2.getLang()) {
+                    for (String customerId : caseConfigV2.getCustomerIds()) {
+                        caseConfigV2.getView().stream()
+                                .map(view -> convertCaseV2ToV1(lang, view, customerId, caseConfigV2))
+                                .forEach(cases::add);
+
+                    }
+                }
+            }
+        }
+        return cases;
+    }
+
+    private static boolean isDirectoryContainsFiles(File directory) {
+        return directory.isDirectory() && Objects.nonNull(directory.listFiles());
+    }
+
+    private static boolean isCaseFileName(String fileName) {
+        return fileName.toLowerCase().contains("case") && fileName.endsWith(".yml");
+    }
+
     private static CaseConfig convertCaseV2ToV1(String lang, String view, String customerId, CaseConfigV2 caseConfigV2) {
         CaseConfig caseConfigV1 = new CaseConfig();
-        caseConfigV1.setName(caseConfigV2.getName() + "-" + lang + "-" + view);
+        caseConfigV1.setName(String.join("-", caseConfigV2.getName(), lang, view, customerId));
+        if (caseConfigV2.isCitiesValidationRequired()) {
+            caseConfigV1.setName(caseConfigV1.getName() + "-cv");
+        }
         caseConfigV1.setLang(lang);
         caseConfigV1.setView(view);
         caseConfigV1.setSteps(caseConfigV2.getSteps());
@@ -188,7 +208,7 @@ public class ApplicationConfigServiceImpl implements ApplicationConfigService {
     @SneakyThrows
     public void addValidation(final Validation validation) {
         ValidationsWrapper wrapper;
-        String resourcePath = AutotestApplication.class.getClassLoader().getResource("cases").getPath();
+        String resourcePath = AutotestApplication.class.getClassLoader().getResource(CASES).getPath();
         File validations = Arrays.stream(new File(resourcePath).listFiles())
                 .filter(file -> file.getName().endsWith("validations.yml"))
                 .findFirst()
@@ -206,7 +226,7 @@ public class ApplicationConfigServiceImpl implements ApplicationConfigService {
     @SneakyThrows
     @Override
     public List<Validation> getValidations() {
-        String resourcePath = AutotestApplication.class.getClassLoader().getResource("cases").getPath();
+        String resourcePath = AutotestApplication.class.getClassLoader().getResource(CASES).getPath();
         File validations = Arrays.stream(new File(resourcePath).listFiles())
                 .filter(file -> file.getName().endsWith("validations.yml"))
                 .findFirst()

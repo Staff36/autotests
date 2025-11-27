@@ -1,0 +1,30 @@
+lang:
+  - kz_ru
+  - kz_kz
+view:
+  - desktop
+  - mobile
+customerIds:
+  - guest
+  - registered
+clearCookies: false
+citiesValidationRequired: true
+paymentMode: kz-halykePayPaymentMode
+deliveryMode: kz-small-other-cities
+productsToCart:
+  - sku: SM-F966BDBCSKZ
+    qty: 1
+addedServices:
+  - type: TRADE_IN
+    entrySku: SM-F966BDBCSKZ
+    brand: Apple
+    serviceSku: iPhone 16 Pro Max
+    memory: 256GB
+steps:
+  - addToCart
+  - moveToCart
+  - cart
+  - checkoutLogin
+  - checkoutCustomerInfo
+  - checkoutDelivery
+  - checkoutPayment 
