@@ -18,7 +18,7 @@ function subscribeCases() {
         let result = content.result;
         let resultDiv = document.createElement('div');
         resultDiv.appendChild(document.createTextNode(result))
-        resultDiv.setAttribute('onClick', 'getLogForCase(' + content.name + ')');
+        resultDiv.setAttribute('onClick', `getLogForCase('${content.name}')`);
         resultDiv.setAttribute('class', 'logs-link')
         resultElement.appendChild(resultDiv)
         if (result === 'PASSED') {
@@ -297,8 +297,8 @@ function checkAll(value) {
 }
 
 function getLogForCase(caseName) {
-    let startDateElement = document.getElementById(caseName.id + '-time');
-    let url = 'http://localhost:9999/logs?case=' + caseName.id + '&start=' + startDateElement.innerHTML;
+    let startDateElement = document.getElementById(caseName + '-time');
+    let url = 'http://localhost:9999/logs?case=' + caseName + '&start=' + startDateElement.innerHTML;
     getJson(url, function (status, data) {
         let logsWrapper = document.getElementById('logs-wrapper');
         while (logsWrapper.lastChild) {
