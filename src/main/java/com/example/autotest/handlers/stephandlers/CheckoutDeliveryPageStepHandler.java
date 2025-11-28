@@ -80,9 +80,19 @@ public class CheckoutDeliveryPageStepHandler implements StepHandler {
                 }
             }
         }
-        WebElement nextBtn = webDriver.findElement(By.xpath(NEXT_BTN));
-        new Actions(webDriver).moveToElement(nextBtn).perform();
-        nextBtn.click();
+        for (int i = 0; i < 5; i++) {
+            if (!webDriver.getCurrentUrl().contains("CHECKOUT_STEP_PAYMENT")) {
+                try {
+                    moveAndClick(webDriver, webDriver.findElement(By.xpath(NEXT_BTN)));
+                    waitForTime(2000, caseConfig.getName());
+                } catch (RuntimeException e) {
+                    log.error("Click intercepted");
+                }
+            } else {
+                break;
+            }
+        }
+
         stepResult.setSuccess(resultMap.values().stream().allMatch(Boolean::valueOf));
         return stepResult;
     }
@@ -112,8 +122,6 @@ public class CheckoutDeliveryPageStepHandler implements StepHandler {
          return success;
     }
 
-
-
     private static Map<String, List<WebElement>> buildDeliveryModesMap(final WebDriver webDriver, final List<WebElement> elements) {
         Map<String, List<WebElement>> elementsMap = new HashMap<>();
         for (WebElement element : elements) {
@@ -132,11 +140,4 @@ public class CheckoutDeliveryPageStepHandler implements StepHandler {
         return elementsMap;
     }
 
-    private void fillElementIfEmpty(String path, String value, WebDriver webDriver) {
-        WebElement element = webDriver.findElement(By.xpath(path));
-        String currentValue = element.getAttribute("value");
-        if (StringUtils.isBlank(currentValue)) {
-            element.sendKeys(value);
-        }
-    }
 }

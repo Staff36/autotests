@@ -49,6 +49,7 @@ public class CheckoutCustomerInfoPageStepHandler extends AbstractStepHandler {
     public static final String SHOULD_HIDED = "SHOULD_HIDED";
     private static final String TOWN_LABEL = "//mat-select[@name='town']//span[contains(text(), '%s')]";
     private static final String BACK_DROP = "//div[@class='cdk-overlay-backdrop cdk-overlay-transparent-backdrop cdk-overlay-backdrop-showing']";
+    public static final String CITIES_LIST_COLLAPSED = "//mat-select[@name='town' and @aria-expanded='false']";
     private final ApplicationConfigService applicationConfigService;
 
     public CheckoutCustomerInfoPageStepHandler(final ValidationService validationService,
@@ -108,7 +109,7 @@ public class CheckoutCustomerInfoPageStepHandler extends AbstractStepHandler {
                 moveAndClick(webDriver, waitClickable(webDriver, TOWN_LIST));
                 return true;
             });
-            Collection<WebElement> cities = getElementsIfAvailable(webDriver, ALL_OPTIONS, 5, TimeUnit.SECONDS, caseConfig.getName());
+            Collection<WebElement> cities = getListOfCities(webDriver, caseConfig);
             if (!cities.isEmpty()) {
                 cities.stream()
                         .map(WebElement::getText)
@@ -132,6 +133,23 @@ public class CheckoutCustomerInfoPageStepHandler extends AbstractStepHandler {
         log.info("Available cities: {}", availableCities);
 
         return compareResultWithReference(availableCities, caseConfig);
+    }
+
+    private static Collection<WebElement> getListOfCities(WebDriver webDriver, CaseConfig caseConfig) {
+        Collection<WebElement> cities = new ArrayList<>();
+        for (int i = 0; i < 3; i++) {
+            cities = getElementsIfAvailable(webDriver, ALL_OPTIONS, 5, TimeUnit.SECONDS, caseConfig.getName());
+            if (!cities.isEmpty()) {
+                break;
+            } else if ( Objects.nonNull(getElementIfAvailable(webDriver, CITIES_LIST_COLLAPSED, 300, TimeUnit.MILLISECONDS, caseConfig.getName()))){
+                doActionWithRetry(3, caseConfig, config -> {
+                    moveAndClick(webDriver, waitClickable(webDriver, TOWN_LIST));
+                    return true;
+                });
+            }
+            waitForTime(1000, caseConfig.getName());
+        }
+        return cities;
     }
 
     private static void waitWhileCityListWillBeUpdated(WebDriver webDriver, CaseConfig caseConfig, String selectedCity) {

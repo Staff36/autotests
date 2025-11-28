@@ -86,6 +86,7 @@ public class WebElementUtil {
             Thread.sleep(time);
         } catch (InterruptedException e) {
             log.error("[{}]: Sleep interrupted, continuing step", configName);
+            Thread.currentThread().interrupt();
         }
     }
 

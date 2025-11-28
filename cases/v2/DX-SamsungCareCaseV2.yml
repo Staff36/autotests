@@ -1,0 +1,23 @@
+lang:
+  - kz_ru
+  - kz_kz
+view:
+  - desktop
+  - mobile
+customerIds:
+  - guest
+clearCookies: false
+citiesValidationRequired: true
+paymentMode: kz-halykePayPaymentMode
+deliveryMode: kz-big-other-cities
+productsToCart:
+  - sku: RS80F65M1WWT
+    qty: 1
+steps:
+  - addToCart
+  - moveToCart
+  - cart
+  - checkoutLogin
+  - checkoutCustomerInfo
+  - checkoutDelivery
+  - checkoutPayment 
