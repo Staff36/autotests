@@ -7,6 +7,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
 import lombok.extern.slf4j.Slf4j;
 
+import java.awt.*;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileWriter;
@@ -59,6 +60,7 @@ public class ApplicationConfigServiceImpl implements ApplicationConfigService {
         List<CaseConfig> caseConfigs = new ArrayList<>();
         config.setCases(caseConfigs);
         File directory = new File(CASES);
+        log.info("Cases path: {}", directory.getAbsolutePath());
         if (isDirectoryContainsFiles(directory)) {
             List<File> list = Arrays.stream(directory.listFiles()).toList();
             log.info("Files count {}", list.size());

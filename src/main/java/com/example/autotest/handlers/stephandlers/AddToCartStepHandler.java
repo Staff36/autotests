@@ -1,5 +1,6 @@
 package com.example.autotest.handlers.stephandlers;
 
+import com.example.autotest.dto.CaseExecutionDto;
 import lombok.SneakyThrows;
 import lombok.extern.slf4j.Slf4j;
 
@@ -9,6 +10,7 @@ import org.apache.commons.lang3.StringUtils;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.stereotype.Component;
 import org.springframework.web.util.DefaultUriBuilderFactory;
 
@@ -25,9 +27,10 @@ public class AddToCartStepHandler extends AbstractStepHandler {
     @Value("${target.host}")
     private String host;
     private static final String ADD_TO_CART_URL = "/ng/p4v1/addCart";
-
-    public AddToCartStepHandler(final ValidationService validationService) {
+    private final SimpMessagingTemplate template;
+    public AddToCartStepHandler(final ValidationService validationService, SimpMessagingTemplate template) {
         super(validationService);
+        this.template = template;
     }
 
     @Override
@@ -39,14 +42,11 @@ public class AddToCartStepHandler extends AbstractStepHandler {
             AddToCartResponse responseDto = addProductToCart(webDriver, addToCartUrl);
             boolean isProductAdded = "SUCCESS".equals(responseDto.getResultMessage());
             if (isProductAdded) {
-                stepResult.getValidationResultMap().put(productDto.getSku() + " SUCCESS",
-                        "Product [" + productDto.getSku() + "] added to cart. Qty: " + productDto.getQty());
                 log.info("[{}]: Product [{}], qty [{}] successfully added", caseConfig.getName(), productDto.getSku(), Long.valueOf(productDto.getQty()));
+                template.convertAndSend("/topic/execution", new CaseExecutionDto(caseConfig.getName(), "product added"));
             } else {
-                stepResult.getValidationResultMap().put(productDto.getSku() + " FAILED",
-                        "Product [" + productDto.getSku() + "] NOT ADDED to cart. Qty: " + productDto.getQty() + " reason: "
-                                + responseDto.getResultMessage());
                 log.info("[{}]: Adding product [{}], qty [{}] ERROR", caseConfig.getName(), productDto.getSku(), Long.valueOf(productDto.getQty()));
+                template.convertAndSend("/topic/execution", new CaseExecutionDto(caseConfig.getName(), "error: " + responseDto.getResultMessage()));
                 stepResult.setSuccess(false);
             }
         }

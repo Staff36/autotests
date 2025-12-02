@@ -12,9 +12,6 @@ function subscribeCases() {
         let content = JSON.parse(caseResult.body);
         let resultElement = document.getElementById(content.name + '-result');
         resultElement.firstChild.remove();
-        let progressElement = document.getElementById(content.name + '-progress');
-        progressElement.lastChild.remove();
-        progressElement.appendChild(document.createTextNode('-'));
         let result = content.result;
         let resultDiv = document.createElement('div');
         resultDiv.appendChild(document.createTextNode(result))
@@ -24,9 +21,11 @@ function subscribeCases() {
         if (result === 'PASSED') {
             resultElement.parentElement.style.backgroundColor = '#b8ffb1'
             let checkbox = document.getElementById(content.name);
+            let progressElement = document.getElementById(content.name + '-progress');
+            progressElement.lastChild.remove();
+            progressElement.appendChild(document.createTextNode('-'));
             checkbox.checked = false;
         } else {
-
             resultElement.parentElement.style.backgroundColor = '#ffbebe'
         }
 
@@ -306,7 +305,7 @@ function getLogForCase(caseName) {
         }
         let logsHeader = document.createElement('H2');
         logsHeader.setAttribute('class', 'logs-header');
-        logsHeader.appendChild(document.createTextNode('LOGS FOR: ' + caseName.id))
+        logsHeader.appendChild(document.createTextNode('LOGS FOR: ' + caseName))
         let logsBody = document.createElement('div');
         logsWrapper.appendChild(logsHeader);
         logsWrapper.appendChild(logsBody);
@@ -510,6 +509,7 @@ function buildSetupCasePopup(caseName) {
 
 function buildMarketplacePopup(caseName) {
     clearPopup();
+    document.getElementById('popup-header').innerHTML = 'Marketplaces: ';
     let popupBody = document.getElementById('popup-body');
     let executionElement = document.createElement('div');
     executionElement.setAttribute('id', 'marketplace-execution');
@@ -532,8 +532,6 @@ function buildMarketplacePopup(caseName) {
         if (status !== 200) {
             popupBody.innerHTML = '<div style="color:red; width: 100%; text-align: center">Request error</div>';
         } else {
-
-            document.getElementById('popup-header').innerHTML = 'Marketplaces: ';
             popupBody.innerHTML = '<div style="margin-left: 20px; display: flex; flex-direction: column;">' +
                 '   <div>Halyk: ' + data.Halyk + ' products available</div>' +
                 '   <div>Kaspi: ' + data.Kaspi + ' products available</div>' +

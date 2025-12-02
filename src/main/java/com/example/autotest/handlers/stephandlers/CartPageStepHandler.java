@@ -135,6 +135,7 @@ public class CartPageStepHandler extends AbstractStepHandler {
                 addedServiceResult.getValidationResultMap()
                         .put("ADDED SERVICE ERROR", "Error on " + addedService.getType() + " message: " + e.getMessage());
                 webDriver.get(host + "/" + caseConfig.getLang() + CART_URL);
+                template.convertAndSend("/topic/execution", new CaseExecutionDto(caseConfig.getName(), "error: " + e.getMessage()));
                 getNextStepButton(webDriver, caseConfig);
                 stepResult.setSuccess(false);
             }
