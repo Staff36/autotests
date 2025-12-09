@@ -6,721 +6,721 @@ cities:
 #    tradeInEnabled: false
   - code: KZ-AKT
     name:
-      kz_kz:
+      kz_kz: Ақтөбе
       kz_ru: Актобе
     tradeInEnabled: true
   - code: KZ-SHY
     name:
-      kz_kz:
+      kz_kz: Шымкент
       kz_ru: Шымкент
     tradeInEnabled: true
   - code: KZ-ALA
     name:
-      kz_kz:
+      kz_kz: Астана
       kz_ru: Астана
     tradeInEnabled: true
   - code: KZ-AST
     name:
-      kz_kz:
+      kz_kz: Алматы
       kz_ru: Алматы
     tradeInEnabled: true
   - code: KZ-ALM
     name:
-      kz_kz:
+      kz_kz: Талдықорған
       kz_ru: Талды-Курган
     tradeInEnabled: true
   - code: KZ-VOS
     name:
-      kz_kz:
+      kz_kz: Семей
       kz_ru: Семей
     tradeInEnabled: true
   - code: KZ-ZAP
     name:
-      kz_kz:
+      kz_kz: Орал
       kz_ru: Уральск
     tradeInEnabled: true
   - code: KZ-KUS3
     name:
-      kz_kz:
+      kz_kz: Қостанай
       kz_ru: Костанай
     tradeInEnabled: true
   - code: KZ-KZY
     name:
-      kz_kz:
+      kz_kz: Қызылорда
       kz_ru: Кызылорда
     tradeInEnabled: true
   - code: KZ-MAN
     name:
-      kz_kz:
+      kz_kz: Ақтау
       kz_ru: Актау
     tradeInEnabled: true
   - code: KZ-SEV
     name:
-      kz_kz:
+      kz_kz: Петропавл #?????????????????????????
       kz_ru: Петропавловск
     tradeInEnabled: true
   - code: KZ-AKM2
     name:
-      kz_kz:
+      kz_kz: Атбасар
       kz_ru: Атбасар
     tradeInEnabled: false
   - code: KZ-ALM2
     name:
-      kz_kz:
+      kz_kz: Байсерке
       kz_ru: Байсерке
     tradeInEnabled: false
   - code: KZ-ALM3
     name:
-      kz_kz:
+      kz_kz: Боралдай
       kz_ru: Боралдай
     tradeInEnabled: true
   - code: KZ-ALM7
     name:
-      kz_kz:
+      kz_kz: Жаңаарна
       kz_ru: Жанаарна
     tradeInEnabled: false
   - code: KZ-ALM6
     name:
-      kz_kz:
+      kz_kz: Есік
       kz_ru: Есик
     tradeInEnabled: false
   - code: KZ-ALM4
     name:
-      kz_kz:
+      kz_kz: Екпінді
       kz_ru: Екпинды
     tradeInEnabled: false
   - code: KZ-ALM5
     name:
-      kz_kz:
+      kz_kz: Еңбек
       kz_ru: Енбек
     tradeInEnabled: false
   - code: KZ-ALM9
     name:
-      kz_kz:
+      kz_kz: Жаңаталап
       kz_ru: Жанаталап
     tradeInEnabled: false
   - code: KZ-ALM8
     name:
-      kz_kz:
+      kz_kz: Жаңадәуір
       kz_ru: Жанадауир
     tradeInEnabled: false
   - code: KZ-ALM10
     name:
-      kz_kz:
+      kz_kz: Жәпек Батыр
       kz_ru: Жапек Батыр
     tradeInEnabled: false
   - code: KZ-ALM11
     name:
-      kz_kz:
+      kz_kz: Жаркент
       kz_ru: Жаркент
     tradeInEnabled: false
   - code: KZ-ALM12
     name:
-      kz_kz:
+      kz_kz: Жауғашты
       kz_ru: Жаугашты
     tradeInEnabled: false
   - code: KZ-ALM13
     name:
-      kz_kz:
+      kz_kz: Жетіген
       kz_ru: Жетыген
     tradeInEnabled: false
   - code: KZ-ALM15
     name:
-      kz_kz:
+      kz_kz: Қайрат
       kz_ru: Кайрат
     tradeInEnabled: false
   - code: KZ-ALM17
     name:
-      kz_kz:
+      kz_kz: Қараой
       kz_ru: Караой
     tradeInEnabled: false
   - code: KZ-ALM16
     name:
-      kz_kz:
+      kz_kz: Қонаев
       kz_ru: Конаев
     tradeInEnabled: false
   - code: KZ-ALM14
     name:
-      kz_kz:
+      kz_kz: Асқар Тоқпанов
       kz_ru: Аскар Токпанов
     tradeInEnabled: false
   - code: KZ-ALM19
     name:
-      kz_kz:
+      kz_kz: Қаскелең
       kz_ru: Каскелен
     tradeInEnabled: false
   - code: KZ-ALM18
     name:
-      kz_kz:
+      kz_kz: Қарасу
       kz_ru: Карасу
     tradeInEnabled: false
   - code: KZ-ALM20
     name:
-      kz_kz:
+      kz_kz: Көкқайнар
       kz_ru: Коккайнар
     tradeInEnabled: false
   - code: KZ-ALM21
     name:
-      kz_kz:
+      kz_kz: Көктерек
       kz_ru: Коктерек
     tradeInEnabled: false
   - code: KZ-ALM22
     name:
-      kz_kz:
+      kz_kz: Комсомол
       kz_ru: Комсомол
     tradeInEnabled: false
   - code: KZ-ALM23
     name:
-      kz_kz:
+      kz_kz: Қосөзен
       kz_ru: Косозен
     tradeInEnabled: false
   - code: KZ-ALM24
     name:
-      kz_kz:
+      kz_kz: Қоянқұс
       kz_ru: Коянкус
     tradeInEnabled: false
   - code: KZ-ALM26
     name:
-      kz_kz:
+      kz_kz: Күрті
       kz_ru: Курты
     tradeInEnabled: false
   - code: KZ-ALM27
     name:
-      kz_kz:
+      kz_kz: Междуреченское
       kz_ru: Междуреченское
     tradeInEnabled: false
   - code: KZ-ALM25
     name:
-      kz_kz:
+      kz_kz: Құйған
       kz_ru: Куйган
     tradeInEnabled: false
   - code: KZ-ALM28
     name:
-      kz_kz:
+      kz_kz: Мұхаметжан Түймебаев
       kz_ru: Мухаметжан Туймебаев
     tradeInEnabled: false
   - code: KZ-ALM29
     name:
-      kz_kz:
+      kz_kz: Нұрғиса Тілендиев
       kz_ru: Нургиса Тлендиев
     tradeInEnabled: false
   - code: KZ-ALM30
     name:
-      kz_kz:
+      kz_kz: Өтеген Батыр
       kz_ru: Отеген-Батыр
     tradeInEnabled: true
   - code: KZ-ALM31
     name:
-      kz_kz:
+      kz_kz: Покровка
       kz_ru: Покровка
     tradeInEnabled: true
   - code: KZ-ALM32
     name:
-      kz_kz:
+      kz_kz: Сарқан
       kz_ru: Сарканд
     tradeInEnabled: false
   - code: KZ-ALM33
     name:
-      kz_kz:
+      kz_kz: Талғар
       kz_ru: Талгар
     tradeInEnabled: false
   - code: KZ-ALM34
     name:
-      kz_kz:
+      kz_kz: Текелі
       kz_ru: Текели
     tradeInEnabled: false
   - code: KZ-ALM37
     name:
-      kz_kz:
+      kz_kz: Уштобе
       kz_ru: Уштобе
     tradeInEnabled: false
   - code: KZ-ALM36
     name:
-      kz_kz:
+      kz_kz: Үшарал
       kz_ru: Учарал
     tradeInEnabled: false
   - code: KZ-ALM35
     name:
-      kz_kz:
+      kz_kz: Төле би
       kz_ru: Толе би
     tradeInEnabled: false
   - code: KZ-ALM38
     name:
-      kz_kz:
+      kz_kz: Байкент
       kz_ru: Байкент
     tradeInEnabled: false
   - code: KZ-ALM39
     name:
-      kz_kz:
+      kz_kz: Ынтымак
       kz_ru: Ынтымак
     tradeInEnabled: false
   - code: KZ-VOS2
     name:
-      kz_kz:
+      kz_kz: Аягөз
       kz_ru: Аягоз
     tradeInEnabled: false
   - code: KZ-KAR2
     name:
-      kz_kz:
+      kz_kz: Балқаш
       kz_ru: Балхаш
     tradeInEnabled: false
   - code: KZ-AKM1
     name:
-      kz_kz:
+      kz_kz: Ақкөл
       kz_ru: Акколь
     tradeInEnabled: false
   - code: KZ-AKM4
     name:
-      kz_kz:
+      kz_kz: Ерейментау
       kz_ru: Ерейментау
     tradeInEnabled: false
   - code: KZ-AKM5
     name:
-      kz_kz:
+      kz_kz: Есіл
       kz_ru: Есиль
     tradeInEnabled: false
   - code: KZ-AKM3
     name:
-      kz_kz:
+      kz_kz: Державинск
       kz_ru: Державинск
     tradeInEnabled: false
   - code: KZ-AKM6
     name:
-      kz_kz:
+      kz_kz: Көкшетау
       kz_ru: Кокшетау
     tradeInEnabled: true
   - code: KZ-AKM8
     name:
-      kz_kz:
+      kz_kz: Макинск
       kz_ru: Макинск
     tradeInEnabled: false
   - code: KZ-AKM7
     name:
-      kz_kz:
+      kz_kz: Қосшы
       kz_ru: Косшы
     tradeInEnabled: false
   - code: KZ-AKM9
     name:
-      kz_kz:
+      kz_kz: Степногорск
       kz_ru: Степногорск
     tradeInEnabled: false
   - code: KZ-AKM10
     name:
-      kz_kz:
+      kz_kz: Щучинск
       kz_ru: Щучинск
     tradeInEnabled: false
   - code: KZ-AKT2
     name:
-      kz_kz:
+      kz_kz: Алға
       kz_ru: Алга
     tradeInEnabled: false
   - code: KZ-AKT3
     name:
-      kz_kz:
+      kz_kz: Жем
       kz_ru: Жем
     tradeInEnabled: false
   - code: KZ-AKT6
     name:
-      kz_kz:
+      kz_kz: Темір
       kz_ru: Темир
     tradeInEnabled: false
   - code: KZ-AKT5
     name:
-      kz_kz:
+      kz_kz: Степняк
       kz_ru: Степняк
     tradeInEnabled: false
   - code: KZ-AKT4
     name:
-      kz_kz:
+      kz_kz: Қандыағаш
       kz_ru: Кандыагаш
     tradeInEnabled: false
   - code: KZ-AKT7
     name:
-      kz_kz:
+      kz_kz: Хромтау
       kz_ru: Хромтау
     tradeInEnabled: false
   - code: KZ-AKT8
     name:
-      kz_kz:
+      kz_kz: Шалқар
       kz_ru: Шалкар
     tradeInEnabled: false
   - code: KZ-VOS1
     name:
-      kz_kz:
+      kz_kz: Алтай
       kz_ru: Алтай
     tradeInEnabled: false
   - code: KZ-ATY2
     name:
-      kz_kz:
+      kz_kz: Құлсары
       kz_ru: Кульсары
     tradeInEnabled: false
   - code: KZ-VOS3
     name:
-      kz_kz:
+      kz_kz: Глубокое
       kz_ru: Глубокое
     tradeInEnabled: false
   - code: KZ-VOS5
     name:
-      kz_kz:
+      kz_kz: Зайсан
       kz_ru: Зайсан
     tradeInEnabled: false
   - code: KZ-VOS6
     name:
-      kz_kz:
+      kz_kz: Курчатов
       kz_ru: Курчатов
     tradeInEnabled: false
   - code: KZ-VOS7
     name:
-      kz_kz:
+      kz_kz: Мөмлүт
       kz_ru: Мамлютка
     tradeInEnabled: false
   - code: KZ-VOS12
     name:
-      kz_kz:
+      kz_kz: Шар
       kz_ru: Шар
     tradeInEnabled: false
   - code: KZ-VOS10
     name:
-      kz_kz:
+      kz_kz: Серебрянск
       kz_ru: Серебрянск
     tradeInEnabled: false
   - code: KZ-VOS8
     name:
-      kz_kz:
+      kz_kz: Риддер
       kz_ru: Риддер
     tradeInEnabled: false
   - code: KZ-VOS11
     name:
-      kz_kz:
+      kz_kz: Өскемен
       kz_ru: Усть-Каменогорск
     tradeInEnabled: true
   - code: KZ-VOS13
     name:
-      kz_kz:
+      kz_kz: Шемонаиха
       kz_ru: Шемонаиха
     tradeInEnabled: false
   - code: KZ-ZHA1
     name:
-      kz_kz:
+      kz_kz: Жаңатас
       kz_ru: Жанатас
     tradeInEnabled: false
   - code: KZ-ZHA2
     name:
-      kz_kz:
+      kz_kz: Қаратау
       kz_ru: Каратау
     tradeInEnabled: false
   - code: KZ-ZHA4
     name:
-      kz_kz:
+      kz_kz: Тараз
       kz_ru: Тараз
     tradeInEnabled: true
   - code: KZ-ZHA3
     name:
-      kz_kz:
+      kz_kz: Қордай
       kz_ru: Кордай
     tradeInEnabled: false
   - code: KZ-ZHA5
     name:
-      kz_kz:
+      kz_kz: Шу
       kz_ru: Шу
     tradeInEnabled: false
   - code: KZ-ZAP1
     name:
-      kz_kz:
+      kz_kz: Ақсай
       kz_ru: Аксай
     tradeInEnabled: false
-  - code: KZ-ZAP3
-    name:
-      kz_kz:
-      kz_ru: Орал
-    tradeInEnabled: false
+#  - code: KZ-ZAP3
+#    name:
+#      kz_kz:
+#      kz_ru: Орал
+#    tradeInEnabled: false
   - code: KZ-ZAP2
     name:
-      kz_kz:
+      kz_kz: Зашаған
       kz_ru: Зачаганск
     tradeInEnabled: false
   - code: KZ-KAR1
     name:
-      kz_kz:
+      kz_kz: Абай
       kz_ru: Абай
     tradeInEnabled: false
   - code: KZ-KAR3
     name:
-      kz_kz:
+      kz_kz: Жезқазған
       kz_ru: Жезказган
     tradeInEnabled: false
   - code: KZ-KAR4
     name:
-      kz_kz:
+      kz_kz: Қарағанды
       kz_ru: Караганда
     tradeInEnabled: true
   - code: KZ-KAR5
     name:
-      kz_kz:
+      kz_kz: Қарқаралы
       kz_ru: Каркаралинск
     tradeInEnabled: false
   - code: KZ-KAR6
     name:
-      kz_kz:
+      kz_kz: Приозерск
       kz_ru: Приозерск
     tradeInEnabled: false
   - code: KZ-KAR7
     name:
-      kz_kz:
+      kz_kz: Саран
       kz_ru: Сарань
     tradeInEnabled: false
   - code: KZ-KAR8
     name:
-      kz_kz:
+      kz_kz: Сәтбаев
       kz_ru: Сатпаев
     tradeInEnabled: false
   - code: KZ-KAR9
     name:
-      kz_kz:
+      kz_kz: Теміртау
       kz_ru: Темиртау
     tradeInEnabled: true
   - code: KZ-KAR10
     name:
-      kz_kz:
+      kz_kz: Шахтинск
       kz_ru: Шахтинск
     tradeInEnabled: false
   - code: KZ-KUS1
     name:
-      kz_kz:
+      kz_kz: Арқалық
       kz_ru: Аркалык
     tradeInEnabled: false
   - code: KZ-KUS2
     name:
-      kz_kz:
+      kz_kz: Жетіқара
       kz_ru: Житикара
     tradeInEnabled: false
   - code: KZ-KUS4
     name:
-      kz_kz:
+      kz_kz: Лисаков
       kz_ru: Лисаковск
     tradeInEnabled: false
   - code: KZ-KUS5
     name:
-      kz_kz:
+      kz_kz: Рудный
       kz_ru: Рудный
     tradeInEnabled: true
   - code: KZ-KUS6
     name:
-      kz_kz:
+      kz_kz: Тобыл
       kz_ru: Тобыл
     tradeInEnabled: false
   - code: KZ-KZY1
     name:
-      kz_kz:
+      kz_kz: Арал
       kz_ru: Аральск
     tradeInEnabled: false
   - code: KZ-KZY2
     name:
-      kz_kz:
+      kz_kz: Байқоңыр
       kz_ru: Байконур
     tradeInEnabled: false
   - code: KZ-KZY3
     name:
-      kz_kz:
+      kz_kz: Қазалы
       kz_ru: Казалинск
     tradeInEnabled: false
   - code: KZ-KZY5
     name:
-      kz_kz:
+      kz_kz: Шиелі
       kz_ru: Шиели
     tradeInEnabled: false
   - code: KZ-MAN3
     name:
-      kz_kz:
+      kz_kz: Жаңаөзен
       kz_ru: Жанаозен
     tradeInEnabled: false
   - code: KZ-MAN2
     name:
-      kz_kz:
+      kz_kz: Бейнеу
       kz_ru: Бейнеу
     tradeInEnabled: false
   - code: KZ-MAN4
     name:
-      kz_kz:
+      kz_kz: Жетібай
       kz_ru: Жетыбай
     tradeInEnabled: false
   - code: KZ-MAN5
     name:
-      kz_kz:
+      kz_kz: Құрық
       kz_ru: Курык
     tradeInEnabled: false
   - code: KZ-MAN7
     name:
-      kz_kz:
+      kz_kz: Шетпе
       kz_ru: Шетпе
     tradeInEnabled: false
   - code: KZ-MAN6
     name:
-      kz_kz:
+      kz_kz: Форт Шевченко
       kz_ru: Форт Шевченко
     tradeInEnabled: false
   - code: KZ-MAN8
     name:
-      kz_kz:
+      kz_kz: Ембі
       kz_ru: Эмба
     tradeInEnabled: false
   - code: KZ-PAV1
     name:
-      kz_kz:
+      kz_kz: Ақсу
       kz_ru: Аксу
     tradeInEnabled: false
   - code: KZ-PAV3
     name:
-      kz_kz:
+      kz_kz: Павлодар
       kz_ru: Павлодар
     tradeInEnabled: true
   - code: KZ-PAV2
     name:
-      kz_kz:
+      kz_kz: Железинка
       kz_ru: Железинка
     tradeInEnabled: false
   - code: KZ-PAV4
     name:
-      kz_kz:
+      kz_kz: Екібастұз
       kz_ru: Экибастуз
     tradeInEnabled: false
   - code: KZ-SEV1
     name:
-      kz_kz:
+      kz_kz: Булаево
       kz_ru: Булаево
     tradeInEnabled: false
   - code: KZ-SEV2
     name:
-      kz_kz:
+      kz_kz: Қаражал
       kz_ru: Каражал
     tradeInEnabled: false
   - code: KZ-SEV4
     name:
-      kz_kz:
+      kz_kz: Сергеевка
       kz_ru: Сергеевка
     tradeInEnabled: false
   - code: KZ-SEV5
     name:
-      kz_kz:
+      kz_kz: Тайынша
       kz_ru: Тайынша
     tradeInEnabled: false
   - code: KZ-YUZ2
     name:
-      kz_kz:
+      kz_kz: Жетісай
       kz_ru: Жетысай
     tradeInEnabled: false
   - code: KZ-YUZ1
     name:
-      kz_kz:
+      kz_kz: Арыс
       kz_ru: Арысь
     tradeInEnabled: false
   - code: KZ-YUZ3
     name:
-      kz_kz:
+      kz_kz: Кентау
       kz_ru: Кентау
     tradeInEnabled: false
   - code: KZ-YUZ4
     name:
-      kz_kz:
+      kz_kz: Леңгір
       kz_ru: Ленгер
     tradeInEnabled: false
   - code: KZ-YUZ6
     name:
-      kz_kz:
+      kz_kz: Түркістан
       kz_ru: Туркестан
     tradeInEnabled: false
   - code: KZ-YUZ5
     name:
-      kz_kz:
+      kz_kz: Сарыағаш
       kz_ru: Сарыагаш
     tradeInEnabled: false
   - code: KZ-YUZ7
     name:
-      kz_kz:
+      kz_kz: Шардара
       kz_ru: Шардара
     tradeInEnabled: false
   - code: KZ-ALM41
     name:
-      kz_kz:
+      kz_kz: Абай ауыл
       kz_ru: Абай ауыл
     tradeInEnabled: true
   - code: KZ-ALM40
     name:
-      kz_kz:
+      kz_kz: Бесағаш
       kz_ru: Бесагаш
     tradeInEnabled: false
   - code: KZ-651
     name:
-      kz_kz:
+      kz_kz: Узынағаш
       kz_ru: Узынагаш
     tradeInEnabled: false
   - code: KZ-650
     name:
-      kz_kz:
+      kz_kz: Ақсукент
       kz_ru: Аксукент
     tradeInEnabled: false
   - code: KZ-ATY3
     name:
-      kz_kz:
+      kz_kz: Атырау
       kz_ru: Атырау
     tradeInEnabled: false
   - code: KZ-ALM42
     name:
-      kz_kz:
+      kz_kz: Өтенай
       kz_ru: Отенай
     tradeInEnabled: false
   - code: KZ-KUS7
     name:
-      kz_kz:
+      kz_kz: Заречное
       kz_ru: Заречное
     tradeInEnabled: false
   - code: KZ-ALM43
     name:
-      kz_kz:
+      kz_kz: Саймасай
       kz_ru: Саймасай
     tradeInEnabled: false
   - code: KZ-ALM46
     name:
-      kz_kz:
+      kz_kz: Райымбек
       kz_ru: Райымбек
     tradeInEnabled: false
   - code: KZ-AKM11
     name:
-      kz_kz:
+      kz_kz: Қараөткел
       kz_ru: Караоткель
     tradeInEnabled: false
   - code: KZ-ALM44
     name:
-      kz_kz:
+      kz_kz: Панфилов
       kz_ru: Панфилово
     tradeInEnabled: false
   - code: KZ-ALM47
     name:
-      kz_kz:
+      kz_kz: Шамалған
       kz_ru: Шамалган
     tradeInEnabled: false
   - code: KZ-ALM45
     name:
-      kz_kz:
+      kz_kz: Тұздыбастау
       kz_ru: Туздыбастау
     tradeInEnabled: false
   - code: KZ-YUZ8
     name:
-      kz_kz:
+      kz_kz: Манкент
       kz_ru: Манкент
     tradeInEnabled: false
   - code: KZ-ATY4
     name:
-      kz_kz:
+      kz_kz: Жарсуат
       kz_ru: Жарсуат
     tradeInEnabled: false
   - code: KZ-ZAP4
     name:
-      kz_kz:
+      kz_kz: Деркул
       kz_ru: Деркул
     tradeInEnabled: false
   - code: KZ-ALM48
     name:
-      kz_kz:
+      kz_kz: Алатау (ИЯФ)
       kz_ru: Алатау (ИЯФ)
     tradeInEnabled: false
