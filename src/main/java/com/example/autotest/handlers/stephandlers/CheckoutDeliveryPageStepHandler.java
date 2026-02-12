@@ -18,6 +18,7 @@ import java.util.Objects;
 import org.apache.commons.lang3.StringUtils;
 import org.openqa.selenium.By;
 import org.openqa.selenium.ElementClickInterceptedException;
+import org.openqa.selenium.StaleElementReferenceException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
@@ -60,16 +61,32 @@ public class CheckoutDeliveryPageStepHandler implements StepHandler {
 
         checkConsentTemplate(webDriver, caseConfig, CONSENT);
         checkConsentTemplate(webDriver, caseConfig, CONSENT_REWARDS);
-        waitForTime(3000, caseConfig.getName());
-        List<WebElement> elements = new WebDriverWait(webDriver, Duration.of(20, ChronoUnit.SECONDS)).until(
-                ExpectedConditions.visibilityOfAllElementsLocatedBy(By.xpath(LABEL_DELIVERY_MODES)));
-
         Map<String, Boolean> resultMap = new HashMap<>();
-        for (Map.Entry<String, List<WebElement>> entry : buildDeliveryModesMap(webDriver, elements).entrySet()) {
+        final Map<String, List<WebElement>> deliveryGroupElementsMap = new HashMap<>();
+        final List<WebElement> elements = new ArrayList<>();
+        doActionWithRetry(3, caseConfig, config -> {
+            waitForTime(3000, caseConfig.getName());
+            elements.clear();
+            elements.addAll(new WebDriverWait(webDriver, Duration.of(20, ChronoUnit.SECONDS)).until(
+                    ExpectedConditions.visibilityOfAllElementsLocatedBy(By.xpath(LABEL_DELIVERY_MODES))));
+            deliveryGroupElementsMap.putAll(buildDeliveryModesMap(webDriver, elements));
+            return true;
+        });
+        for (Map.Entry<String, List<WebElement>> entry : deliveryGroupElementsMap.entrySet()) {
             String key = entry.getKey();
             log.info("[{}]: Checking delivery group: {}", caseConfig.getName(), key);
-            for (WebElement element : elements) {
-                String id = element.getAttribute("for");
+            for (int i = 0; i < elements.size(); i++) { 
+                WebElement element = elements.get(i);
+                String id = null;
+                try {
+                    id = element.getAttribute("for");
+                } catch (StaleElementReferenceException e) {
+                    elements.clear();
+                    elements.addAll(new WebDriverWait(webDriver, Duration.of(20, ChronoUnit.SECONDS)).until(
+                            ExpectedConditions.visibilityOfAllElementsLocatedBy(By.xpath(LABEL_DELIVERY_MODES))));
+                    element = elements.get(i);
+                    id = element.getAttribute("for");
+                }
                 String deliveryMode = id.replaceAll("^group[0-9]+", "");
                 if (deliveryMode.equals(caseConfig.getDeliveryMode())) {
                     template.convertAndSend("/topic/execution", new CaseExecutionDto(caseConfig.getName(), "Handling:" + deliveryMode));

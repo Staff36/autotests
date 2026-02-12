@@ -14,6 +14,7 @@ import org.apache.commons.collections4.ListUtils;
 import org.openqa.selenium.By;
 import org.openqa.selenium.ElementClickInterceptedException;
 import org.openqa.selenium.NoSuchElementException;
+import org.openqa.selenium.StaleElementReferenceException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
@@ -100,7 +101,7 @@ public class WebElementUtil {
         for (int i = 0; i < count; i++) {
             try {
                 return predicate.test(caseConfig);
-            } catch (ElementClickInterceptedException e) {
+            } catch (ElementClickInterceptedException | StaleElementReferenceException e) {
                 log.warn("[{}] Caught Exception, attempt [{}] of [{}]", caseConfig.getName(), i, count);
                 waitForTime(500, caseConfig.getName());
             }

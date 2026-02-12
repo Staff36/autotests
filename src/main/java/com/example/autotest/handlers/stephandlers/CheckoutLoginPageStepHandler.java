@@ -42,7 +42,13 @@ public class CheckoutLoginPageStepHandler implements StepHandler {
     @Override
     public StepResult handleStep(final WebDriver webDriver, final CaseConfig caseConfig) {
         StepResult stepResult = new StepResult(this.getClass().getSimpleName(), caseConfig);
-        waitForPageLoaded(webDriver, 5);
+        for (int i = 0; i < 5; i++) {
+            if (!webDriver.getCurrentUrl().contains("cart")) {
+                break;
+            }
+            waitForTime(2000, caseConfig.getName());    
+        }
+        waitForPageLoaded(webDriver, 7);
         waitForTime(2000, caseConfig.getName());
         if (!webDriver.getCurrentUrl().contains("guestlogin")) {
             log.info("[{}]: Customer logged in or already filled mail, SKIP STEP {}", caseConfig, this.getClass().getSimpleName());

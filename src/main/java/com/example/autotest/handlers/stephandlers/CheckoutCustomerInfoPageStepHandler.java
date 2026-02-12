@@ -1,6 +1,7 @@
 package com.example.autotest.handlers.stephandlers;
 
 import com.example.autotest.dto.CaseConfig;
+import com.example.autotest.dto.CaseExecutionDto;
 import com.example.autotest.dto.CityDto;
 import com.example.autotest.dto.CustomerInfo;
 import com.example.autotest.dto.StepResult;
@@ -14,6 +15,7 @@ import org.openqa.selenium.ElementClickInterceptedException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
@@ -50,12 +52,15 @@ public class CheckoutCustomerInfoPageStepHandler extends AbstractStepHandler {
     private static final String TOWN_LABEL = "//mat-select[@name='town']//span[contains(text(), '%s')]";
     private static final String BACK_DROP = "//div[@class='cdk-overlay-backdrop cdk-overlay-transparent-backdrop cdk-overlay-backdrop-showing']";
     public static final String CITIES_LIST_COLLAPSED = "//mat-select[@name='town' and @aria-expanded='false']";
-    private final ApplicationConfigService applicationConfigService;
 
+    private final ApplicationConfigService applicationConfigService;
+    private final SimpMessagingTemplate template;
     public CheckoutCustomerInfoPageStepHandler(final ValidationService validationService,
-                                               @Qualifier(value = "applicationConfigServiceImpl") final ApplicationConfigService applicationConfigService) {
+                                               @Qualifier(value = "applicationConfigServiceImpl") final ApplicationConfigService applicationConfigService,
+                                               SimpMessagingTemplate template) {
         super(validationService);
         this.applicationConfigService = applicationConfigService;
+        this.template = template;
     }
 
     @Override
@@ -87,8 +92,10 @@ public class CheckoutCustomerInfoPageStepHandler extends AbstractStepHandler {
         super.afterLoadValidation(webDriver, caseConfig, stepResult);
         if (caseConfig.isCitiesValidationRequired()) {
             Map<String, List<String>> cityValidationResultMap = validateCities(webDriver, caseConfig);
+            log.info("[{}]: Cities validation result: {}", caseConfig.getName(), cityValidationResultMap);
             if (!cityValidationResultMap.get(SHOULD_DISPLAYED).isEmpty() ||
                     !cityValidationResultMap.get(SHOULD_HIDED).isEmpty()) {
+                template.convertAndSend("/topic/execution", new CaseExecutionDto(caseConfig.getName(), "City validation failed"));
                 stepResult.setSuccess(false);
             }
         }
@@ -130,7 +137,7 @@ public class CheckoutCustomerInfoPageStepHandler extends AbstractStepHandler {
                 }
             }
         }
-        log.info("Available cities: {}", availableCities);
+        log.info("[{}] Available [{}] cities: {}", caseConfig.getName(), availableCities.size(), availableCities);
 
         return compareResultWithReference(availableCities, caseConfig);
     }
@@ -200,6 +207,7 @@ public class CheckoutCustomerInfoPageStepHandler extends AbstractStepHandler {
                 return true;
             });
             doActionWithRetry(3, caseConfig, config -> {
+                waitForTime(1000, caseConfig.getName());
                 WebElement selectedRegion = waitClickable(webDriver,
                         String.format(SELECTED_OPTION, customer.getRegion().get(caseConfig.getLang())));
                 moveAndClick(webDriver, selectedRegion);
@@ -214,6 +222,7 @@ public class CheckoutCustomerInfoPageStepHandler extends AbstractStepHandler {
         final WebElement filledTown = getElementIfAvailable(webDriver, String.format(FILLED_TOWN, city), 1, caseConfig.getName());
         if (Objects.isNull(filledTown)) {
             doActionWithRetry(5, caseConfig, config -> {
+                waitForTime(1000, caseConfig.getName());
                 moveAndClick(webDriver, waitClickable(webDriver, TOWN_LIST));
                 WebElement selectedTown = waitClickable(webDriver, String.format(SELECTED_OPTION, city));
                 moveAndClick(webDriver, selectedTown);

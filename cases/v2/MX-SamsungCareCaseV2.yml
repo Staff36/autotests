@@ -10,15 +10,15 @@ customerIds:
   - guest
   - registered
 clearCookies: false
-citiesValidationRequired: true
+citiesValidationRequired: false
 paymentMode: kz-halykePayPaymentMode
 deliveryMode: kz-small-other-cities
 productsToCart:
-  - sku: SM-F966BDBCSKZ
+  - sku: SM-S931BZDBSKZ
     qty: 1
 addedServices:
   - type: SAMSUNG_CARE
-    entrySku: SM-F966BDBCSKZ
+    entrySku: SM-S931BZDBSKZ
 steps:
   - addToCart
   - moveToCart

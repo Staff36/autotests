@@ -56,7 +56,7 @@ cities:
     tradeInEnabled: true
   - code: KZ-SEV
     name:
-      kz_kz: Петропавл #?????????????????????????
+      kz_kz: Петропавловск
       kz_ru: Петропавловск
     tradeInEnabled: true
   - code: KZ-AKM2
@@ -106,7 +106,7 @@ cities:
     tradeInEnabled: false
   - code: KZ-ALM10
     name:
-      kz_kz: Жәпек Батыр
+      kz_kz: Жәпек батыр
       kz_ru: Жапек Батыр
     tradeInEnabled: false
   - code: KZ-ALM11
@@ -206,7 +206,7 @@ cities:
     tradeInEnabled: false
   - code: KZ-ALM30
     name:
-      kz_kz: Өтеген Батыр
+      kz_kz: Өтеген батыр
       kz_ru: Отеген-Батыр
     tradeInEnabled: true
   - code: KZ-ALM31

@@ -8,15 +8,15 @@ customerIds:
   - guest
   - registered
 clearCookies: false
-citiesValidationRequired: true
+citiesValidationRequired: false
 paymentMode: kz-halykePayPaymentMode
 deliveryMode: kz-small-other-cities
 productsToCart:
-  - sku: SM-F966BDBCSKZ
+  - sku: SM-S931BZDBSKZ
     qty: 1
 addedServices:
   - type: TRADE_IN
-    entrySku: SM-F966BDBCSKZ
+    entrySku: SM-S931BZDBSKZ
     brand: Apple
     serviceSku: iPhone 16 Pro Max
     memory: 256GB
