@@ -16,8 +16,10 @@ import java.util.List;
 import java.util.Objects;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.Cookie;
 import org.openqa.selenium.ElementClickInterceptedException;
 import org.openqa.selenium.NoSuchElementException;
+import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
@@ -35,6 +37,7 @@ import com.example.autotest.dto.CustomerInfo;
 import com.example.autotest.dto.StepResult;
 import com.example.autotest.handlers.AddedServiceHandler;
 import com.example.autotest.services.ApplicationConfigService;
+import com.example.autotest.telegram.TelegramBot;
 
 @Slf4j
 @Component
@@ -58,6 +61,8 @@ public class TradeInCartPageServiceHandler implements AddedServiceHandler {
     private ApplicationConfigService applicationConfigServiceImpl;
     @Autowired
     private SimpMessagingTemplate template;
+    @Autowired
+    private TelegramBot telegramBot;
     
     @Override
     public StepResult handleAddedService(final WebDriver webDriver, final CaseConfig caseConfig, final AddedService addedService) {
@@ -90,7 +95,11 @@ public class TradeInCartPageServiceHandler implements AddedServiceHandler {
         List<String> tabs = new ArrayList<>(webDriver.getWindowHandles());
         webDriver.switchTo().window(tabs.get(tabs.size() - 1));
         template.convertAndSend("/topic/execution", new CaseExecutionDto(caseConfig.getName(), "On telekom site"));
-        waitForPageLoaded(webDriver, 7);
+        try {
+            waitForPageLoaded(webDriver, 12);
+        } catch (TimeoutException e) {
+            log.error("[{}]: {}", caseConfig.getName(), e.getMessage(), e);
+        }
         final CustomerInfo customer = applicationConfigServiceImpl.getCustomer(caseConfig.getCustomerId());
         waitClickable(webDriver, PHONE_LINK).sendKeys("7" + customer.getPhone());
         waitClickable(webDriver, START_TRADEIN).click();
@@ -111,6 +120,12 @@ public class TradeInCartPageServiceHandler implements AddedServiceHandler {
         waitClickable(webDriver, TO_RESULT).click();
         webDriver.close();
         webDriver.switchTo().window(tabs.get(0));
+        try {
+            final Cookie cookieNamed = webDriver.manage().getCookieNamed("kz-cart");
+            telegramBot.sendAskToEvaluateTKI(cookieNamed.getValue(), String.join(" ",addedService.getBrand(), addedService.getServiceSku()));
+        } catch (RuntimeException e) {
+            log.error("[{}]: {}", caseConfig.getName(), e.getMessage());
+        }
         CaseExecutionDto caseExecutionDto = new CaseExecutionDto(caseConfig.getName(), "TradeIn evaluation");
         caseExecutionDto.setLink(link.getAttribute("href"));
         template.convertAndSend("/topic/execution", caseExecutionDto);

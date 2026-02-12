@@ -8,6 +8,7 @@ import java.util.Optional;
 
 import org.apache.commons.collections4.CollectionUtils;
 import org.openqa.selenium.By;
+import org.openqa.selenium.StaleElementReferenceException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
@@ -23,14 +24,22 @@ import static com.example.autotest.util.WebElementUtil.*;
 public class CalendarDeliveryModeHandler implements DeliveryModeHandler {
     private static final String SLOT_LIST = "//ul[contains(@class, 'slot_list')]//div[contains(@class, 'delivery-dates-date')]";
     public static final String NEXT_BTN = "//button[@data-an-tr='checkout-order-detail' and @data-an-la='delivery option:next']";
+    public static final String DELIVERY_MODE_ELEMENT = "//label[.//input[@type='radio' abd ends-with(@for, '%s')] and ancestor::div[@data-an-tr='content-feature']]";
 
     @Override
     public boolean handleDeliveryMode(final WebDriver webDriver, final CaseConfig caseConfig, final WebElement element) {
         boolean isDeliveryModeCorrect = false;
+        final String deliveryMode = caseConfig.getDeliveryMode();
+        WebElement selectedElement = element;
         try {
             waitForTime(1000, caseConfig.getName());
-            new Actions(webDriver).moveToElement(element);
-            WebElement parentElement = element.findElement(By.xpath("./.."));
+            try {
+                new Actions(webDriver).moveToElement(selectedElement);
+            } catch (StaleElementReferenceException e) {
+                selectedElement = webDriver.findElement(By.xpath(String.format(DELIVERY_MODE_ELEMENT, caseConfig.getDeliveryMode())));
+                new Actions(webDriver).moveToElement(selectedElement);
+            }
+            WebElement parentElement = selectedElement.findElement(By.xpath("./.."));
             if (!parentElement.getAttribute("class").contains("selected-mode")) {
                 parentElement.click();
             }
@@ -40,7 +49,7 @@ public class CalendarDeliveryModeHandler implements DeliveryModeHandler {
             }
             WebElement nextBtn = getElementIfAvailable(webDriver, NEXT_BTN, 2, caseConfig.getName());
             if (Objects.isNull(nextBtn) || !nextBtn.isEnabled()) {
-                moveAndClick(webDriver, element);
+                moveAndClick(webDriver, selectedElement);
                 waitForTime(500, caseConfig.getName());
                 Optional.ofNullable(webDriver.findElements(By.xpath(SLOT_LIST)))
                         .filter(CollectionUtils::isNotEmpty)
@@ -49,8 +58,7 @@ public class CalendarDeliveryModeHandler implements DeliveryModeHandler {
             }
             isDeliveryModeCorrect = true;
         } catch (RuntimeException e) {
-            log.error("[{}]:Caught exception when handling delivery mode [{}], Exception: {}", caseConfig.getName(),
-                    caseConfig.getDeliveryMode(), e.getMessage(), e);
+            log.error("[{}]:Caught exception when handling delivery mode [{}], Exception: {}", caseConfig.getName(), deliveryMode, e.getMessage(), e);
         }
         return isDeliveryModeCorrect;
     }
