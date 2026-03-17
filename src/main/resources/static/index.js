@@ -693,7 +693,10 @@ window.openModal = function(type, name) {
     isModalOpened = true;
 
     if (type === 'validations') {
-        buildValidationsListPopup();
+        document.getElementById('popup-body').innerHTML = '<p style="text-align:center;">🚧 Функция в разработке</p>';
+        document.getElementById('popup-footer').innerHTML = '<button class="btn btn--primary" onclick="closeModal()">OK</button>';
+        document.getElementById('popup-header').innerHTML = '➕ Создание Validations';
+        // buildValidationsListPopup();
     } else if (type === 'marketplaces') {
         buildMarketplacePopup();
     } else if (type === 'marketplace-prices') {
@@ -808,7 +811,7 @@ window.buildAddValidationPopup = function() {
 async function buildMarketplacePopup() {
     const body = document.getElementById('popup-body');
     const footer = document.getElementById('popup-footer');
-
+    document.getElementById('popup-header').innerHTML = '🛍️ Товары в маркетплейсах';
     body.innerHTML = '<div style="text-align:center; padding:2rem;"><i class="fas fa-spinner fa-spin fa-3x"></i></div>';
     footer.innerHTML = '';
 
