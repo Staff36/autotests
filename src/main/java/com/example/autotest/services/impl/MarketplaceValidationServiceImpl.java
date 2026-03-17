@@ -57,9 +57,9 @@ public class MarketplaceValidationServiceImpl implements MarketplaceValidationSe
     private static final String KASPI_REST_URL = "https://kaspi.kz/yml/product-view/pl/filters?q=%3AavailableInZones%3AMagnum_ZONE1%3Acategory%3ACategories%3AallMerchants%3A133445566&text=samsung&all=false&sort=relevance&ui=d&i=-1&c=710000000";
 
     private static final String KASPI = "Kaspi";
-    private static final String KASPI_URL = "https://kaspi.kz/shop/search/?text=samsung&q=%3AavailableInZones%3AMagnum_ZONE1%3Acategory%3ACategories%3AallMerchants%3A133445566&sort=relevance&filteredByCategory=false&sc=";
-    private static final String KASPI_XPATH = "//div[@class='search-result__title']";
-    public static final String MARKETPLACES_TOPIC = "/topic/marketplaces";
+    // private static final String KASPI_URL = "https://kaspi.kz/shop/search/?text=samsung&q=%3AavailableInZones%3AMagnum_ZONE1%3Acategory%3ACategories%3AallMerchants%3A133445566&sort=relevance&filteredByCategory=false&sc=";
+    // private static final String KASPI_XPATH = "//div[@class='search-result__title']";
+    // public static final String MARKETPLACES_TOPIC = "/topic/marketplaces";
     public static final String NOT_FOUND = "Not found";
     public static final String ERROR = "ERROR";
 
