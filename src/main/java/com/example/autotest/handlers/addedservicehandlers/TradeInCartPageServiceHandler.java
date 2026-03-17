@@ -4,7 +4,6 @@ import static com.example.autotest.util.JsUtil.openNewTab;
 import static com.example.autotest.util.JsUtil.waitForPageLoaded;
 import static com.example.autotest.util.WebElementUtil.*;
 
-import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
 import java.io.File;
@@ -49,6 +48,8 @@ public class TradeInCartPageServiceHandler implements AddedServiceHandler {
     private static final String SMARTPHONE = "//div[@data-id='smartphone']";
     private static final String SELECT_ITEM = "//div[@data-value='%s' and @role='option']";
     private static final String CONFITM_MODEL = "//button[@id='button-start']";
+    private static final String WORK_STATE_BTN = "//button[@data-select-condition='work']";
+    private static final String CONFIRM_NORMAL_STATE = "//button[@id='confirmNormalState']";
     private static final String TO_PHOTO_BTN = "//button[@id='next']";
     private static final String INPUT_FILE = "//input[@type='file' and contains(@class, 'photo-input-library') and contains(@accept, '.jpeg')]";
     private static final String TO_RESULT = "//button[@id='nextScreenButton']";
@@ -109,10 +110,16 @@ public class TradeInCartPageServiceHandler implements AddedServiceHandler {
         selectItem(webDriver, addedService.getServiceSku());
         selectItem(webDriver, addedService.getMemory());
         waitClickable(webDriver, CONFITM_MODEL).click();
+        
+        // 
+
+        moveAndClick(webDriver, waitClickable(webDriver, WORK_STATE_BTN));
+        moveAndClick(webDriver, waitClickable(webDriver, CONFIRM_NORMAL_STATE));
+
         waitClickable(webDriver, TO_PHOTO_BTN).click();
         List<WebElement> elements = webDriver.findElements(By.xpath(INPUT_FILE));
         template.convertAndSend("/topic/execution", new CaseExecutionDto(caseConfig.getName(), "TradeIn- Uploading Photo"));
-        URL resource = this.getClass().getClassLoader().getResource("tradein-test.jpeg");
+        URL resource = this.getClass().getClassLoader().getResource("tradein-grade-c.png");
         File uploadFile = new File(resource.getPath());
         for(WebElement uploadElement : elements) {
             uploadElement.sendKeys(uploadFile.getAbsolutePath());

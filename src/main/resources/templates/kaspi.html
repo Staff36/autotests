@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Загрузка Excel файла</title>
+    <link rel="stylesheet" href="../static/marketplace.css">
+</head>
+<body>
+<div class="card">
+    <!-- Заголовок (меняется динамически) -->
+    <h2 id="mainTitle">📎 Загрузить данные</h2>
+
+    <!-- Переключатель режимов -->
+    <div class="mode-selector">
+        <button id="modeFileBtn" class="mode-btn active">📁 Загрузить файл</button>
+        <button id="modeManualBtn" class="mode-btn">✏️ Ввести вручную</button>
+    </div>
+
+    <!-- Секция загрузки файла -->
+    <div id="uploadSection">
+        <!-- Область для файлового режима -->
+        <div id="fileUploadArea">
+            <!-- Зона drag-and-drop (кликабельна) -->
+            <div id="dropZone" class="drop-zone">
+                <div class="icon">📂</div>
+                <p>Перетащите файл сюда</p>
+                <p class="small">или нажмите «Загрузить»</p>
+            </div>
+
+            <!-- Информация о выбранном файле -->
+            <div id="fileInfo" class="file-info" style="display: none;">
+                <span>📄</span>
+                <span id="fileName" class="name"></span>
+                <button id="clearFileBtn" class="clear" title="Убрать файл">✕</button>
+            </div>
+        </div>
+
+        <!-- Область для ручного ввода (изначально скрыта) -->
+        <div id="manualUploadArea" class="hidden">
+            <div id="manualRowsContainer" class="manual-rows">
+                <!-- Строки будут добавляться сюда динамически -->
+            </div>
+            <button id="addRowBtn" class="btn btn-secondary">➕ Добавить пару</button>
+        </div>
+
+        <!-- Кнопки (общие) -->
+        <div class="button-group">
+            <button id="loadBtn" class="btn">📂 Загрузить</button>
+            <button id="sendBtn" class="btn btn-primary" disabled>📤 Отправить</button>
+        </div>
+
+        <!-- Статус -->
+        <div id="status" class="status"></div>
+    </div>
+
+    <!-- Секция результатов (таблица) -->
+    <div id="resultsSection" class="hidden">
+        <div id="tableContainer" class="table-container">
+            <!-- Таблица будет вставлена сюда динамически -->
+        </div>
+        <div class="done-button-container">
+            <button id="doneBtn" class="btn btn-success">✅ Готово</button>
+        </div>
+    </div>
+
+    <!-- Скрытый input для выбора файла -->
+    <input type="file" id="fileInput"
+           accept=".xls,.xlsx,.csv,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv">
+</div>
+
+<script src="../static/marketplace.js"></script>
+</body>
+</html>

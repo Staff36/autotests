@@ -21,4 +21,6 @@ public interface ApplicationConfigService {
     void addValidation(Validation validation);
     List<Validation> getValidations();
     void reloadConfig();
+    CaseConfig updateCaseConfig(String caseName, CaseConfig caseConfig);
+    CaseConfig createCaseConfig(CaseConfig caseConfig);
 }

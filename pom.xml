@@ -87,6 +87,11 @@
             <artifactId>telegrambots-abilities</artifactId>
             <version>6.9.7.0</version>
         </dependency>
+        <dependency>
+            <groupId>org.json</groupId>
+            <artifactId>json</artifactId>
+            <version>20231013</version> <!-- Use a recent version -->
+        </dependency>
     </dependencies>
 
     <build>

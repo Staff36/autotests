@@ -1,0 +1,347 @@
+* {
+    box-sizing: border-box;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+body {
+    background: #f5f7fb;
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.card {
+    background: white;
+    max-width: 900px;
+    width: 95%;
+    padding: 2rem;
+    border-radius: 24px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+}
+
+h2 {
+    margin-top: 0;
+    color: #1e293b;
+    font-weight: 600;
+    font-size: 1.5rem;
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+/* Переключатель режимов */
+.mode-selector {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+    justify-content: center;
+}
+
+.mode-btn {
+    padding: 0.5rem 1rem;
+    border: 1px solid #cbd5e1;
+    background: white;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.mode-btn.active {
+    background: #3b82f6;
+    color: white;
+    border-color: #3b82f6;
+}
+
+.drop-zone {
+    border: 2px dashed #cbd5e1;
+    border-radius: 16px;
+    padding: 2rem 1rem;
+    text-align: center;
+    background: #f8fafc;
+    transition: border-color 0.2s, background 0.2s;
+    cursor: pointer;
+    margin-bottom: 1rem;
+}
+
+.drop-zone.dragover {
+    border-color: #3b82f6;
+    background: #eff6ff;
+}
+
+.drop-zone .icon {
+    font-size: 2.5rem;
+    color: #64748b;
+    margin-bottom: 0.5rem;
+}
+
+.drop-zone p {
+    margin: 0.25rem 0;
+    color: #475569;
+}
+
+.drop-zone .small {
+    font-size: 0.85rem;
+    color: #94a3b8;
+}
+
+.file-info {
+    background: #f1f5f9;
+    border-radius: 12px;
+    padding: 0.75rem 1rem;
+    margin: 1rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    word-break: break-all;
+}
+
+.file-info .name {
+    flex: 1;
+    font-weight: 500;
+    color: #0f172a;
+}
+
+.file-info .clear {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    color: #64748b;
+    padding: 0 0.25rem;
+    line-height: 1;
+}
+
+.file-info .clear:hover {
+    color: #ef4444;
+}
+
+/* Стили для ручного ввода */
+.manual-rows {
+    margin-bottom: 1rem;
+    max-height: 300px;
+    overflow-y: auto;
+    padding-right: 0.5rem;
+}
+
+.manual-row {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+    align-items: center;
+}
+
+.manual-row input {
+    flex: 1;
+    padding: 0.6rem 0.8rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 0.95rem;
+}
+
+.manual-row input:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 2px rgba(59,130,246,0.2);
+}
+
+.remove-row-btn {
+    background: none;
+    border: none;
+    color: #64748b;
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 0 0.25rem;
+    line-height: 1;
+}
+
+.remove-row-btn:hover {
+    color: #ef4444;
+}
+
+.btn-secondary {
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    color: #334155;
+}
+
+.btn-secondary:hover {
+    background: #e2e8f0;
+}
+
+.button-group {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.btn {
+    flex: 1 1 auto;
+    padding: 0.75rem 1rem;
+    border: none;
+    border-radius: 40px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    background: white;
+    color: #1e293b;
+    border: 1px solid #cbd5e1;
+}
+
+.btn-primary {
+    background: #3b82f6;
+    color: white;
+    border: none;
+}
+
+.btn-primary:hover {
+    background: #2563eb;
+}
+
+.btn-success {
+    background: #10b981;
+    color: white;
+    border: none;
+}
+
+.btn-success:hover {
+    background: #059669;
+}
+
+.btn:active {
+    transform: scale(0.97);
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    pointer-events: none;
+    cursor: not-allowed;
+}
+
+.status {
+    margin-top: 1rem;
+    padding: 0.75rem;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    text-align: center;
+    color: #334155;
+    background: #f1f5f9;
+    min-height: 3rem;
+}
+
+.status.success {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.status.error {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+input[type="file"] {
+    display: none;
+}
+
+/* Стили для таблицы */
+.table-container {
+    margin-top: 1.5rem;
+    overflow-x: auto;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+th {
+    background: #f8fafc;
+    padding: 12px 8px;
+    text-align: left;
+    font-weight: 600;
+    color: #475569;
+    border-bottom: 2px solid #e2e8f0;
+    white-space: nowrap;
+    position: sticky;
+    top: 0;
+    background: #f8fafc;
+    z-index: 10;
+}
+
+td {
+    padding: 10px 8px;
+    border-bottom: 1px solid #e2e8f0;
+    color: #1e293b;
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+.row-error {
+    background-color: #fee2e2;
+}
+
+.row-error:hover {
+    background-color: #fecaca;
+}
+
+.row-wrong {
+    background-color: #fef9c3;
+}
+
+.row-wrong:hover {
+    background-color: #fef08a;
+}
+
+.text-muted {
+    color: #94a3b8;
+    font-style: italic;
+}
+
+.done-button-container {
+    margin-top: 1.5rem;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Адаптивность */
+@media (max-width: 600px) {
+    .card {
+        padding: 1.5rem;
+    }
+
+    .btn {
+        flex: 1 1 100%;
+    }
+
+    th, td {
+        font-size: 0.8rem;
+        padding: 8px 4px;
+    }
+
+    .manual-row {
+        flex-wrap: wrap;
+    }
+
+    .manual-row input {
+        flex: 1 1 100%;
+    }
+
+    .remove-row-btn {
+        flex: 0 0 auto;
+        margin-left: auto;
+    }
+}

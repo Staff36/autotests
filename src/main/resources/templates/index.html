@@ -1,63 +1,56 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>Autotests</title>
-    <script src="../static/index.js"></script>
-    <script src="https://code.jquery.com/jquery-3.1.1.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@stomp/stompjs@7.0.0/bundles/stomp.umd.min.js"></script>
+    <title>Samsung Test Console</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <link rel="stylesheet" href="../static/index.css">
 </head>
-<body class="body-class">
-<div class="menu">
-    <div style="width: 70%">
-        <button onclick="openModal('validations')" class="open-popup menu-btn"> Validations</button>
-        <button onclick="openModal('marketplaces')" class="open-popup menu-btn"> Marketplaces</button>
-        <button onclick="reloadConfig()" class="menu-btn"> Reload Cases</button>
+<body>
+<header class="header">
+    <div class="header__nav">
+        <button class="btn btn--outline" onclick="openModal('validations')">
+            <i class="fas fa-check-circle"></i> Validations
+        </button>
+        <button class="btn btn--outline" onclick="openModal('marketplaces')">
+            <i class="fas fa-store"></i> Товары в маркетплейсах
+        </button>
+        <button class="btn btn--outline" onclick="openModal('marketplace-prices')">
+            <i class="fas fa-tags"></i> Цены маркетплейсов
+        </button>
+        <a href="http://localhost:9999/kaspi" class="btn btn--outline" target="_blank">
+            <i class="fas fa-external-link-alt"></i> Kaspi Marketplace
+        </a>
+        <button class="btn btn--outline" onclick="reloadConfig()">
+            <i class="fas fa-sync-alt"></i> Перезагрузить кейсы
+        </button>
     </div>
-    <h1 style="text-align: center" id="header"> AUTOTESTS </h1>
-</div>
-<div id="case-wrapper"></div>
-<div id="logs-wrapper"></div>
-<div class="popup-bg">
-    <div class="popup">
-        <div class="popup-header-line">
-            <h2 id="popup-header">Название</h2>
-            <img onclick="closeModal()" class="close-popup" src="../static/close.png" alt="">
-        </div>
-        <div id="popup-body" class="popup-body">
-            <form id="add-case-form" class="popup-form">
-                <label class="popup-form-field"> Name <input type="text" id="name"> </label>
-                <label class="popup-form-field"> Clear cookies <input type="checkbox" id="clearCookies"> </label>
-                <label class="popup-form-field"> Customer id <input type="text" id="customerId"> </label>
-                <label class="popup-form-field"> Payment mode <input type="text" id="paymentMode"> </label>
-                <label class="popup-form-field"> View 
-                    <input type="text" list="view-options">
-                    <datalist id="view-options">
-                        <option value="desktop">
-                        <option value="mobile">
-                    </datalist>
-                </label>
-                <label class="popup-form-field"> Multistore <input type="text" id="multistore"> </label>
+    <h1 class="header__title">Test Console</h1>
+</header>
 
-                <div style="display:flex; flex-direction: row">
-                <label class="popup-form-field"> Steps
-                    <input id="steps" type="text" list="steps-options">
-                    <datalist id="steps-options">
-                        <option value="cart">
-                        <option value="add-to-cart">
-                        <option value="add-to-cart">
-                    </datalist>
-                </label>
-                    <div class="plus-btn ">+</div>
-                </div>
-                <div style="background-color: #a8a8a8" id="step">Add-to-Cart</div>
-            </form>
+<main>
+    <section id="case-wrapper" class="cases"></section>
+    <section id="logs-wrapper" class="logs" style="display: none;"></section>
+</main>
+
+<div class="modal" id="modal">
+    <div class="modal__overlay" onclick="closeModal()"></div>
+    <div class="modal__content">
+        <div class="modal__header">
+            <h2 id="popup-header">📋 Управление</h2>
+            <button class="modal__close" onclick="closeModal()">
+                <i class="fas fa-times"></i>
+            </button>
         </div>
-        <div id="popup-footer" class="popup-footer">
-            <button class="execute-btn">SUBMIT</button>
-        </div>
+        <div class="modal__body" id="popup-body"></div>
+        <div class="modal__footer" id="popup-footer"></div>
     </div>
 </div>
+
+<script src="https://cdn.jsdelivr.net/npm/@stomp/stompjs@7.0.0/bundles/stomp.umd.min.js"></script>
+<script src="../static/index.js"></script>
 </body>
 </html>
