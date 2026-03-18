@@ -266,6 +266,7 @@ function renderCasesTable(casesData, totalCount) {
     casesData.forEach(caseItem => {
         const tr = document.createElement('tr');
         const caseName = caseItem.name;
+        const isExecuting = casesOnExecution.includes(caseName);
 
         // Чекбокс
         const tdCheck = document.createElement('td');
@@ -311,7 +312,11 @@ function renderCasesTable(casesData, totalCount) {
         const tdResult = document.createElement('td');
         tdResult.id = caseName + '-result';
         tdResult.classList.add('col-result');
-        if (caseResults[caseName]) {
+        if (isExecuting) {
+            // Если кейс выполняется, показываем спиннер
+            tdResult.innerHTML = '<i class="fas fa-spinner fa-spin" style="color: var(--samsung-blue);"></i>';
+        } else if (caseResults[caseName]) {
+            // Если есть сохранённый результат, отображаем его с обработчиком клика для логов
             const resultSpan = document.createElement('span');
             resultSpan.textContent = caseResults[caseName].text;
             resultSpan.className = caseResults[caseName].className;
@@ -319,6 +324,7 @@ function renderCasesTable(casesData, totalCount) {
             resultSpan.addEventListener('click', () => getLogForCase(caseName));
             tdResult.appendChild(resultSpan);
         } else {
+            // Иначе просто прочерк
             tdResult.textContent = '-';
         }
         tr.appendChild(tdResult);
@@ -327,20 +333,40 @@ function renderCasesTable(casesData, totalCount) {
         const tdProgress = document.createElement('td');
         tdProgress.id = caseName + '-progress';
         tdProgress.classList.add('col-progress');
-        if (lastProgressStep[caseName]) {
+        if (isExecuting) {
+            // Для выполняющегося кейса показываем последний известный шаг (если есть)
             const last = lastProgressStep[caseName];
-            if (last.link) {
-                const link = document.createElement('a');
-                link.href = last.link;
-                link.target = '_blank';
-                link.textContent = last.step;
-                link.className = 'cases__select-link';
-                tdProgress.appendChild(link);
+            if (last) {
+                if (last.link) {
+                    const link = document.createElement('a');
+                    link.href = last.link;
+                    link.target = '_blank';
+                    link.textContent = last.step;
+                    link.className = 'cases__select-link';
+                    tdProgress.appendChild(link);
+                } else {
+                    tdProgress.textContent = last.step;
+                }
             } else {
-                tdProgress.textContent = last.step;
+                tdProgress.textContent = '-';
             }
         } else {
-            tdProgress.textContent = '-';
+            // Для завершённого кейса используем сохранённый прогресс (если есть, например для failed)
+            const last = lastProgressStep[caseName];
+            if (last) {
+                if (last.link) {
+                    const link = document.createElement('a');
+                    link.href = last.link;
+                    link.target = '_blank';
+                    link.textContent = last.step;
+                    link.className = 'cases__select-link';
+                    tdProgress.appendChild(link);
+                } else {
+                    tdProgress.textContent = last.step;
+                }
+            } else {
+                tdProgress.textContent = '-';
+            }
         }
         tr.appendChild(tdProgress);
 
