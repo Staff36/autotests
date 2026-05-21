@@ -8,7 +8,6 @@ import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
 import lombok.extern.slf4j.Slf4j;
 
-import java.awt.*;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileWriter;
@@ -17,26 +16,19 @@ import java.io.InputStream;
 import java.io.Writer;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Collections;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.Objects;
 import java.util.stream.Stream;
 
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.collections4.MapUtils;
 import org.apache.commons.lang3.StringUtils;
-import org.springframework.beans.factory.support.DefaultSingletonBeanRegistry;
-import org.springframework.context.ApplicationContext;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 import org.yaml.snakeyaml.LoaderOptions;
 import org.yaml.snakeyaml.Yaml;
 import org.yaml.snakeyaml.constructor.Constructor;
-import org.yaml.snakeyaml.inspector.TagInspector;
-import org.yaml.snakeyaml.nodes.Tag;
 
-import com.example.autotest.AutotestApplication;
 import com.example.autotest.dto.ApplicationConfig;
 import com.example.autotest.dto.CaseConfig;
 import com.example.autotest.dto.CustomerInfo;
@@ -50,11 +42,16 @@ import com.example.autotest.services.ApplicationConfigService;
 @RequiredArgsConstructor
 public class ApplicationConfigServiceImpl implements ApplicationConfigService {
 
-    public static final String CASES = "cases";
-    public static final String CASES_V2 = "cases/v2";
-    private ApplicationConfig applicationConfig;
-    private List<String> standartSteps = List.of("addToCart", "moveToCart", "cart", "checkoutLogin", "checkoutCustomerInfo",
+    public static final String DEFAULT_CASES_PATH = "cases";
+    private static final String CASES_V2_DIRECTORY = "v2";
+    private static final String VALIDATIONS_FILE = "validations.yml";
+    private static final List<String> STANDARD_STEPS = List.of("addToCart", "moveToCart", "cart", "checkoutLogin", "checkoutCustomerInfo",
             "checkoutDelivery", "checkoutPayment");
+
+    private ApplicationConfig applicationConfig;
+
+    @Value("${cases.path:" + DEFAULT_CASES_PATH + "}")
+    private String casesPath;
 
     @PostConstruct
     public void setUp() {
@@ -66,7 +63,7 @@ public class ApplicationConfigServiceImpl implements ApplicationConfigService {
         ApplicationConfig config = new ApplicationConfig();
         List<CaseConfig> caseConfigs = new ArrayList<>();
         config.setCases(caseConfigs);
-        File directory = new File(CASES);
+        File directory = new File(casesPath);
         log.info("Cases path: {}", directory.getAbsolutePath());
         if (isDirectoryContainsFiles(directory)) {
             List<File> list = Arrays.stream(directory.listFiles()).toList();
@@ -109,7 +106,7 @@ public class ApplicationConfigServiceImpl implements ApplicationConfigService {
     }
 
     private void initConfigsV2(ApplicationConfig config) {
-        File directory = new File(CASES_V2);
+        File directory = new File(casesPath, CASES_V2_DIRECTORY);
         List<CaseConfig> caseConfigsV2 = new ArrayList<>();
         if (isDirectoryContainsFiles(directory)) {
             List<File> list = Arrays.stream(directory.listFiles()).toList();
@@ -218,9 +215,7 @@ public class ApplicationConfigServiceImpl implements ApplicationConfigService {
     @SneakyThrows
     public void addValidation(final Validation validation) {
         ValidationsWrapper wrapper;
-        String resourcePath = AutotestApplication.class.getClassLoader().getResource(CASES).getPath();
-        File validations = Arrays.stream(new File(resourcePath).listFiles()).filter(file -> file.getName().endsWith("validations.yml"))
-                .findFirst().get();
+        File validations = getValidationsFile();
         Yaml yaml = new Yaml(new Constructor(ValidationsWrapper.class, new LoaderOptions()));
         try (InputStream inputStream = new FileInputStream(validations)) {
             wrapper = yaml.load(inputStream);
@@ -234,9 +229,7 @@ public class ApplicationConfigServiceImpl implements ApplicationConfigService {
     @SneakyThrows
     @Override
     public List<Validation> getValidations() {
-        String resourcePath = AutotestApplication.class.getClassLoader().getResource(CASES).getPath();
-        File validations = Arrays.stream(new File(resourcePath).listFiles()).filter(file -> file.getName().endsWith("validations.yml"))
-                .findFirst().get();
+        File validations = getValidationsFile();
         Yaml yaml = new Yaml(new Constructor(ValidationsWrapper.class, new LoaderOptions()));
         ValidationsWrapper wrapper = null;
         try (InputStream inputStream = new FileInputStream(validations)) {
@@ -254,9 +247,9 @@ public class ApplicationConfigServiceImpl implements ApplicationConfigService {
     public CaseConfig updateCaseConfig(final String caseName, final CaseConfig changedCase) {
         final CaseConfig originalCase = getCaseForId(caseName);
         try {
-            new File(CASES + "/" + originalCase.getName() + ".yml").delete();
+            getCaseFile(originalCase.getName()).delete();
         } catch (Exception ex) {
-            log.error("Could not delete " + CASES + "/" + originalCase.getName() + ".yml", ex);
+            log.error("Could not delete {}", getCaseFile(originalCase.getName()).getPath(), ex);
         }
         fillCaseConfig(changedCase, originalCase);
         saveToYamlFile(originalCase, originalCase.getName());
@@ -297,7 +290,7 @@ public class ApplicationConfigServiceImpl implements ApplicationConfigService {
             caseConfig.setName(caseConfig.getName() + "Case");
         }
         if (CollectionUtils.isEmpty(caseConfig.getSteps())) {
-            caseConfig.setSteps(standartSteps);
+            caseConfig.setSteps(STANDARD_STEPS);
         }
         if (StringUtils.isBlank(caseConfig.getView())) {
             caseConfig.setView("desktop");
@@ -306,29 +299,42 @@ public class ApplicationConfigServiceImpl implements ApplicationConfigService {
             caseConfig.setPaymentMode("kz-halykePayPaymentMode");
         }
         if (StringUtils.isBlank(caseConfig.getLang())) {
-            caseConfig.setPaymentMode("kz_ru");
+            caseConfig.setLang("kz_ru");
         }
         if (StringUtils.isBlank(caseConfig.getCustomerId())) {
-            caseConfig.setPaymentMode("guest");
+            caseConfig.setCustomerId("guest");
         }
     }
 
     public boolean saveToYamlFile(CaseConfig caseConfig, String fileName) {
-        String filePath;
+        File file;
         if (StringUtils.isBlank(fileName)) {
-            filePath = CASES + "/" + caseConfig.getName() + ".yml";
+            file = getCaseFile(caseConfig.getName());
         } else {
-            filePath = CASES + "/" + fileName + ".yml";
+            file = getCaseFile(fileName);
         }
-        try (Writer writer = new FileWriter(filePath)) {
+        try (Writer writer = new FileWriter(file)) {
             Yaml yaml = new Yaml();
             yaml.dump(caseConfig, writer);
-            log.info("Data successfully written to " + filePath);
+            log.info("Data successfully written to {}", file.getPath());
         } catch (IOException e) {
-            e.printStackTrace();
+            log.error("Could not write case config {}", file.getPath(), e);
             return false;
         }
         return true;
+    }
+
+    private File getValidationsFile() {
+        File directory = new File(casesPath);
+        File[] files = directory.listFiles((dir, name) -> name.endsWith(VALIDATIONS_FILE));
+        if (files == null || files.length == 0) {
+            throw new IllegalStateException("No " + VALIDATIONS_FILE + " found in " + directory.getAbsolutePath());
+        }
+        return files[0];
+    }
+
+    private File getCaseFile(String caseName) {
+        return new File(casesPath, caseName + ".yml");
     }
 
 }

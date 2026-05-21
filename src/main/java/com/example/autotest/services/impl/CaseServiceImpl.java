@@ -91,13 +91,23 @@ public class CaseServiceImpl implements CaseService {
     public void executeCasesMultiThread(List<CaseConfig> caseConfigs, int countOfThread) {
         notifyOperatorForCasesWaiting(caseConfigs);
         ExecutorService executorService = Executors.newFixedThreadPool(countOfThread);
-        for (CaseConfig caseConfig : caseConfigs) {
-            executorService.execute(() -> {
-                log.info("[{}]: STARTING", caseConfig.getName());
-                WebDriver webDriver = webDriverService.getWebDriver(caseConfig.getView(), caseConfigs.size() == 1);
-                executeCase(caseConfig, webDriver);
-                webDriver.quit();
-            });
+        try {
+            for (CaseConfig caseConfig : caseConfigs) {
+                executorService.execute(() -> {
+                    log.info("[{}]: STARTING", caseConfig.getName());
+                    WebDriver webDriver = null;
+                    try {
+                        webDriver = webDriverService.getWebDriver(caseConfig.getView(), caseConfigs.size() == 1);
+                        executeCase(caseConfig, webDriver);
+                    } finally {
+                        if (webDriver != null) {
+                            webDriver.quit();
+                        }
+                    }
+                });
+            }
+        } finally {
+            executorService.shutdown();
         }
     }
 
