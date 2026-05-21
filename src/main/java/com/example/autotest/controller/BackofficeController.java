@@ -8,6 +8,7 @@ import com.example.autotest.services.CaseService;
 import com.example.autotest.services.ExcelService;
 import com.example.autotest.services.MarketplaceValidationService;
 
+import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
 
 import java.text.SimpleDateFormat;
@@ -16,11 +17,6 @@ import java.util.List;
 import java.util.Map;
 
 import org.apache.commons.lang3.time.DateUtils;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Qualifier;
-import org.springframework.http.HttpHeaders;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -37,19 +33,13 @@ import com.example.autotest.services.ApplicationConfigService;
 import com.example.autotest.services.LogService;
 
 @Controller
+@RequiredArgsConstructor
 public class BackofficeController {
-    @Autowired
-    @Qualifier(value = "applicationConfigServiceImpl")
-    private ApplicationConfigService applicationConfigService;
-    @Autowired
-    private LogService logService;
-    @Autowired
-    private MarketplaceValidationService marketplaceValidationService;
-    
-    @Autowired
-    private ExcelService excelService;
-    @Autowired
-    private CaseService caseService;
+    private final ApplicationConfigService applicationConfigService;
+    private final LogService logService;
+    private final MarketplaceValidationService marketplaceValidationService;
+    private final ExcelService excelService;
+    private final CaseService caseService;
 
     @GetMapping("/main")
     public String getMainPage() {

@@ -44,7 +44,14 @@ public class CaseConfig implements Cloneable {
                 clone.addedServices.add(addedService.clone());
             }
             clone.steps = new ArrayList<>(CollectionUtils.emptyIfNull(steps));
-            clone.valuesToValidate.putAll(this.valuesToValidate);
+            clone.validations = new ArrayList<>();
+            for (Validation validation : CollectionUtils.emptyIfNull(validations)) {
+                clone.validations.add(validation.clone());
+            }
+            clone.valuesToValidate = new HashMap<>();
+            if (this.valuesToValidate != null) {
+                clone.valuesToValidate.putAll(this.valuesToValidate);
+            }
             return clone;
         } catch (CloneNotSupportedException e) {
             throw new AssertionError();

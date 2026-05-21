@@ -1,0 +1,20 @@
+target/
+
+# Local runtime data
+logs/
+*.log
+*.sqlite
+memory
+
+# Generated application artifacts
+src/main/resources/static/log/
+src/main/resources/reports/
+
+# Local-only configuration and secrets
+application-local.properties
+src/main/resources/application-local.properties
+
+# IDE/editor metadata
+.idea/
+*.iml
+.vscode/

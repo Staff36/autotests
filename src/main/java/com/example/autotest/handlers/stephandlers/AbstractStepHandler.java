@@ -8,7 +8,6 @@ import java.util.List;
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.openqa.selenium.WebDriver;
-import org.springframework.stereotype.Component;
 
 import com.example.autotest.dto.CaseConfig;
 import com.example.autotest.dto.ExecutionPoint;
@@ -17,7 +16,6 @@ import com.example.autotest.dto.Validation;
 import com.example.autotest.handlers.StepHandler;
 import com.example.autotest.services.ValidationService;
 
-@Component
 @Slf4j
 @RequiredArgsConstructor
 public abstract class AbstractStepHandler implements StepHandler {
@@ -68,7 +66,7 @@ public abstract class AbstractStepHandler implements StepHandler {
     private void handleValidations(final WebDriver webDriver, final CaseConfig caseConfig, final StepResult stepResult,
                                    ExecutionPoint executionPoint) {
         List<Validation> validations = CollectionUtils.emptyIfNull(caseConfig.getValidations()).stream()
-                .filter(validation -> stepName.equalsIgnoreCase(validation.getStep()))
+                .filter(this::isValidationForCurrentStep)
                 .toList();
         log.info("[{}]: validation on step [{}], executionPoint [{}], validationsCount:[{}]", caseConfig.getName(),
                 this.getClass().getSimpleName(), executionPoint, validations.size());
@@ -79,6 +77,15 @@ public abstract class AbstractStepHandler implements StepHandler {
             }
             stepResult.getValidationResultMap().put(validation.getField(), valid ? "SUCCESS" : "FAILURE");
         }
+    }
+
+    private boolean isValidationForCurrentStep(final Validation validation) {
+        return StringUtils.equalsIgnoreCase(stepName, validation.getStep())
+                || StringUtils.equalsIgnoreCase(getCaseStepName(), validation.getStep());
+    }
+
+    private String getCaseStepName() {
+        return StringUtils.uncapitalize(StringUtils.removeEnd(stepName, "Page"));
     }
 }
 
