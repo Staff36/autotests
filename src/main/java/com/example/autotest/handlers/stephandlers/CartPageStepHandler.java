@@ -4,12 +4,17 @@ import jakarta.annotation.PostConstruct;
 import lombok.extern.slf4j.Slf4j;
 
 import java.util.HashMap;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 import org.apache.commons.collections4.CollectionUtils;
+import org.apache.commons.lang3.ObjectUtils;
+import org.apache.commons.lang3.StringUtils;
+import org.apache.commons.lang3.math.NumberUtils;
 import org.openqa.selenium.By;
 import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebDriver;
@@ -19,6 +24,11 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.stereotype.Component;
 
+import com.example.autotest.dto.promotions.Promotion;
+import com.example.autotest.dto.promotions.actions.AbstractAction;
+import com.example.autotest.dto.promotions.actions.FixedPriceForProducts;
+import com.example.autotest.dto.promotions.actions.ProductDiscount;
+import com.example.autotest.dto.promotions.conditions.ProductsCondition;
 import com.example.autotest.handlers.AddedServiceHandler;
 import com.example.autotest.dto.AddedService;
 import com.example.autotest.dto.CaseConfig;
@@ -50,17 +60,19 @@ public class CartPageStepHandler extends AbstractStepHandler {
     private static final String INSTALLATION = "INSTALLATION";
     private static final String LOGGED_IN_BTN = "//div[contains(@class, 'loggedInUser')]//button[@data-an-la='login']";
     private static final String GNB_LEVEL_1 = "//ul[@class='nav-level1-wrapper']//li[contains(@class, 'nav-level1')]";
+    private static final String PRODUCT_DISCOUNT_CURRENT_PRICE = "//div[@data-modelcode='%s']//span[contains(@class,'price__current')]";
+    private static final String PRODUCT_DISCOUNT_DISCOUNT_PRICE = "//div[@data-modelcode='%s']//span[contains(@class,'price__discount')]";
     private final AddedServiceHandler tradeInCartPageServiceHandler;
     private final AddedServiceHandler samsungCareCartPageServiceHandler;
     private final AddedServiceHandler installationCartPageServiceHandler;
     private final AddedServiceHandler tradeUpCartPageServiceHandler;
     private final SimpMessagingTemplate template;
-    
+
     private Map<String, AddedServiceHandler> addedServiceHandlers;
 
     public CartPageStepHandler(final ValidationService validationService, final AddedServiceHandler tradeInCartPageServiceHandler,
-                               final AddedServiceHandler samsungCareCartPageServiceHandler, final AddedServiceHandler installationCartPageServiceHandler, AddedServiceHandler tradeUpCartPageServiceHandler,
-                               final SimpMessagingTemplate template) {
+            final AddedServiceHandler samsungCareCartPageServiceHandler, final AddedServiceHandler installationCartPageServiceHandler,
+            AddedServiceHandler tradeUpCartPageServiceHandler, final SimpMessagingTemplate template) {
         super(validationService);
         this.tradeInCartPageServiceHandler = tradeInCartPageServiceHandler;
         this.samsungCareCartPageServiceHandler = samsungCareCartPageServiceHandler;
@@ -77,7 +89,6 @@ public class CartPageStepHandler extends AbstractStepHandler {
         addedServiceHandlers.put(INSTALLATION, installationCartPageServiceHandler);
         addedServiceHandlers.put(TRADE_UP, tradeUpCartPageServiceHandler);
     }
-    
 
     @Override
     protected void prepareStep(final WebDriver webDriver, final CaseConfig caseConfig, final StepResult stepResult)
@@ -99,16 +110,64 @@ public class CartPageStepHandler extends AbstractStepHandler {
 
     @Override
     protected void afterLoadValidation(final WebDriver webDriver, final CaseConfig caseConfig, final StepResult stepResult) {
-        String totalWithoutDiscountsPath = caseConfig.getLang().equalsIgnoreCase("kz_kz") ? TOTAL_WITHOUT_DISCOUNTS_KZ : TOTAL_WITHOUT_DISCOUNTS;
+        String totalWithoutDiscountsPath = caseConfig.getLang().equalsIgnoreCase("kz_kz") ?
+                TOTAL_WITHOUT_DISCOUNTS_KZ :
+                TOTAL_WITHOUT_DISCOUNTS;
         String totalWithoutDiscounts = webDriver.findElement(By.xpath(totalWithoutDiscountsPath)).getText().replaceAll(PATTERN_NUMBERS, "");
-        String discountPath = caseConfig.getLang().equalsIgnoreCase("kz_kz") ?  DISCOUNT_KZ : DISCOUNT;
+        String discountPath = caseConfig.getLang().equalsIgnoreCase("kz_kz") ? DISCOUNT_KZ : DISCOUNT;
         WebElement discountElement = getElementIfAvailable(webDriver, discountPath, 1, caseConfig.getName());
         String discount = Objects.nonNull(discountElement) ? discountElement.getText().replaceAll(PATTERN_NUMBERS, "") : "0";
-        String totalCartPath =  "mobile".equalsIgnoreCase(caseConfig.getView()) ? TOTAL_PRICE_MOBILE : TOTAL_PRICE;
+        String totalCartPath = "mobile".equalsIgnoreCase(caseConfig.getView()) ? TOTAL_PRICE_MOBILE : TOTAL_PRICE;
         String totalCart = webDriver.findElement(By.xpath(totalCartPath)).getText().replaceAll(PATTERN_NUMBERS, "");
-        caseConfig.getValuesToValidate().put("totalWithoutDiscounts", totalWithoutDiscounts);
-        caseConfig.getValuesToValidate().put("discount", discount);
-        caseConfig.getValuesToValidate().put("totalCart", totalCart);
+        final Map<String, String> valuesToValidate = caseConfig.getValuesToValidate();
+        valuesToValidate.put("totalWithoutDiscounts", totalWithoutDiscounts);
+        valuesToValidate.put("discount", discount);
+        valuesToValidate.put("totalCart", totalCart);
+        if (caseConfig.getPromotion() != null) {
+            Promotion promotion = caseConfig.getPromotion();
+            final List<String> addedProducts = valuesToValidate.entrySet().stream().filter(entry -> entry.getKey().contains("container_"))
+                    .map(Map.Entry::getValue).toList();
+            final Map<AbstractAction, Boolean> productActions = promotion.getActions().stream()
+                    .filter(action -> action instanceof ProductDiscount || action instanceof FixedPriceForProducts)
+                    .collect(Collectors.toMap(a -> a, a -> Boolean.FALSE));
+            if (!productActions.isEmpty()) {
+                for (String addedProduct : addedProducts) {
+                    final Optional<Double> productDiscountPrice = Optional.ofNullable(
+                                    getElementIfAvailable(webDriver, String.format(PRODUCT_DISCOUNT_DISCOUNT_PRICE, addedProduct), 1,
+                                            caseConfig.getName())).map(WebElement::getText).map(text -> text.replaceAll(PATTERN_NUMBERS, ""))
+                            .map(Double::valueOf);
+                    final Optional<Double> productCurrentPrice = Optional.ofNullable(
+                                    getElementIfAvailable(webDriver, String.format(PRODUCT_DISCOUNT_CURRENT_PRICE, addedProduct), 1,
+                                            caseConfig.getName())).map(WebElement::getText).map(text -> text.replaceAll(PATTERN_NUMBERS, ""))
+                            .map(Double::valueOf);
+                    if (productDiscountPrice.isPresent() && productCurrentPrice.isPresent()) {
+                        final Double productDiscount = productDiscountPrice.get();
+                        final Double productCurrent = productCurrentPrice.get();
+                        final Iterator<Map.Entry<AbstractAction, Boolean>> iterator = productActions.entrySet().iterator();
+                        while (iterator.hasNext()) {
+                            final Map.Entry<AbstractAction, Boolean> actionEntry = iterator.next();
+                            final AbstractAction key = actionEntry.getKey();
+                            final Double actionsValue = key.getValue();
+                            if (actionEntry.getValue()) {
+                                continue;
+                            }
+                            if (key instanceof FixedPriceForProducts && Double.compare(productCurrent, actionsValue) == 0) {
+                                productActions.put(actionEntry.getKey(), Boolean.TRUE);
+                                break;
+                            } else if (key.isPercentage() && Double.compare(productDiscount * 100 / (productDiscount + productCurrent), actionsValue) == 0) {
+                                productActions.put(actionEntry.getKey(), Boolean.TRUE);
+                                break;
+                            } else if (Double.compare(productDiscount, actionsValue) == 0) {
+                                productActions.put(actionEntry.getKey(), Boolean.TRUE);
+                                break;
+                            }
+                        }
+                    }
+                }
+            }
+            stepResult.setSuccess(productActions.values().stream().allMatch(Boolean::valueOf));
+        }
+
         super.afterLoadValidation(webDriver, caseConfig, stepResult);
     }
 
@@ -119,7 +178,8 @@ public class CartPageStepHandler extends AbstractStepHandler {
             caseConfig.setCustomerLoggedIn(true);
         }
         for (AddedService addedService : CollectionUtils.emptyIfNull(caseConfig.getAddedServices())) {
-            template.convertAndSend("/topic/execution", new CaseExecutionDto(caseConfig.getName(), "Added service-" + addedService.getType()));
+            template.convertAndSend("/topic/execution",
+                    new CaseExecutionDto(caseConfig.getName(), "Added service-" + addedService.getType()));
             StepResult addedServiceResult;
             try {
                 addedServiceResult = Optional.ofNullable(addedService.getType()).map(type -> addedServiceHandlers.get(type))
@@ -129,8 +189,8 @@ public class CartPageStepHandler extends AbstractStepHandler {
                     stepResult.setSuccess(false);
                 }
             } catch (Exception e) {
-                log.error("[{}]: Error on [{}] added service in [{}] step. Message:[{}]", caseConfig.getName(), addedService.getType(), caseConfig.getName(),
-                        e.getMessage(), e);
+                log.error("[{}]: Error on [{}] added service in [{}] step. Message:[{}]", caseConfig.getName(), addedService.getType(),
+                        caseConfig.getName(), e.getMessage(), e);
                 addedServiceResult = new StepResult(addedService.getType(), caseConfig);
                 addedServiceResult.getValidationResultMap()
                         .put("ADDED SERVICE ERROR", "Error on " + addedService.getType() + " message: " + e.getMessage());
@@ -160,9 +220,9 @@ public class CartPageStepHandler extends AbstractStepHandler {
         String nextBtn = "mobile".equalsIgnoreCase(caseConfig.getView()) ? NEXT_BTN_MOBILE : NEXT_BTN_DESKTOP;
         log.info("[{}]: Next BTN [{}]", caseConfig.getName(), nextBtn);
         try {
-             nextStep = waitClickable(webDriver, nextBtn);
+            nextStep = waitClickable(webDriver, nextBtn);
         } catch (NoSuchElementException e) {
-            log.error("[{}]: Element {} not found, trying to find alternative version", caseConfig.getName(),  nextBtn);
+            log.error("[{}]: Element {} not found, trying to find alternative version", caseConfig.getName(), nextBtn);
             nextBtn = NEXT_BTN_MOBILE.equals(nextBtn) ? NEXT_BTN_DESKTOP : NEXT_BTN_MOBILE;
             nextStep = waitClickable(webDriver, nextBtn);
         }

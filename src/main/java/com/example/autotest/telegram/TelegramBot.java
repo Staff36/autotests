@@ -16,11 +16,11 @@ import org.telegram.abilitybots.api.objects.Ability;
 import org.telegram.telegrambots.meta.api.methods.send.SendMessage;
 import org.telegram.telegrambots.meta.api.objects.Update;
 
-@Component
+// @Component
 @Slf4j
 public class TelegramBot extends AbilityBot {
 
-    @Autowired
+    // @Autowired
     private TelegramBotResponseHandler responseHandler;
 
 

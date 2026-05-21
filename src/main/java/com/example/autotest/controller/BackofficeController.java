@@ -2,6 +2,10 @@ package com.example.autotest.controller;
 
 import com.example.autotest.dto.KaspiSkuPriceRow;
 import com.example.autotest.dto.MessageDto;
+import com.example.autotest.dto.promotions.Promotion;
+import com.example.autotest.dto.promotions.actions.FixedPriceForProducts;
+import com.example.autotest.services.CaseService;
+import com.example.autotest.services.ExcelService;
 import com.example.autotest.services.MarketplaceValidationService;
 
 import lombok.SneakyThrows;
@@ -42,6 +46,11 @@ public class BackofficeController {
     @Autowired
     private MarketplaceValidationService marketplaceValidationService;
     
+    @Autowired
+    private ExcelService excelService;
+    @Autowired
+    private CaseService caseService;
+
     @GetMapping("/main")
     public String getMainPage() {
         return "index";
@@ -50,6 +59,17 @@ public class BackofficeController {
     @GetMapping("/kaspi")
     public String getMarketplacePage() {
         return "kaspi";
+    }    
+    
+    @GetMapping("/promotions")
+    public String getPromotionsPage() {
+        final List<Promotion> promotions = excelService.getPromotions(null);
+        for (Promotion promotion : promotions) {
+            if (promotion.getActions().stream().anyMatch(FixedPriceForProducts.class::isInstance)&&  "kz".equalsIgnoreCase(promotion.getSite())) {
+                caseService.executePromotion(promotion);
+            }
+        }
+        return "promotions";
     }
     
     @GetMapping("/cases")

@@ -72,13 +72,7 @@ public class ApplicationConfigServiceImpl implements ApplicationConfigService {
             List<File> list = Arrays.stream(directory.listFiles()).toList();
             log.info("Files count {}", list.size());
             final LoaderOptions loaderOptions = new LoaderOptions();
-            final TagInspector myTagInterceptor = new TagInspector() {
-                @Override
-                public boolean isGlobalTagAllowed(final Tag tag) {
-                    return true;
-                }
-            };
-            loaderOptions.setTagInspector(myTagInterceptor);
+            loaderOptions.setTagInspector(tag -> true);
             for (File file : list) {
                 log.info("Reading file: {}", file.getName());
                 if (file.isDirectory()) {
@@ -136,7 +130,9 @@ public class ApplicationConfigServiceImpl implements ApplicationConfigService {
         try (InputStream inputStream = new FileInputStream(file)) {
             String fileName = file.getName();
             if (isCaseFileName(fileName)) {
-                Yaml yaml = new Yaml(new Constructor(CaseConfigV2.class, new LoaderOptions()));
+                final LoaderOptions loaderOptions = new LoaderOptions();
+                loaderOptions.setTagInspector(tag -> true);
+                Yaml yaml = new Yaml(new Constructor(CaseConfigV2.class, loaderOptions));
                 CaseConfigV2 caseConfigV2 = yaml.load(inputStream);
                 caseConfigV2.setName(fileName.replace(".yml", StringUtils.EMPTY));
                 for (String lang : caseConfigV2.getLang()) {

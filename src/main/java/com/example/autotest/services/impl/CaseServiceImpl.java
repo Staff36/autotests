@@ -21,7 +21,12 @@ import com.example.autotest.dto.CaseConfig;
 import com.example.autotest.dto.CaseExecutionDto;
 import com.example.autotest.dto.CaseResultDto;
 import com.example.autotest.dto.StepResult;
+import com.example.autotest.dto.promotions.Promotion;
+import com.example.autotest.dto.promotions.conditions.AbstractCondition;
+import com.example.autotest.dto.promotions.conditions.PaymentModeCondition;
+import com.example.autotest.dto.promotions.conditions.ProductsCondition;
 import com.example.autotest.services.CaseService;
+import com.example.autotest.services.ExcelService;
 import com.example.autotest.services.StepHandlersService;
 import com.example.autotest.services.WebDriverService;
 import com.example.autotest.handlers.StepHandler;
@@ -57,6 +62,7 @@ public class CaseServiceImpl implements CaseService {
                 // webDriver = webDriverService.getWebDriver(caseConfig.getView(), "registered".equalsIgnoreCase(caseConfig.getCustomerId()));
                 webDriverMap.put(caseConfig.getView(), webDriver);
             }
+            
             executeCase(caseConfig, webDriver);
         }
         webDriverMap.forEach((key, webDriver) -> {
@@ -101,6 +107,23 @@ public class CaseServiceImpl implements CaseService {
             template.convertAndSend("/topic/execution", executionDto);
         });
     }
+    
+    @Override
+    public List<StepResult> executePromotion(final Promotion promotion) {
+        WebDriver webDriver = webDriverService.getWebDriver("desktop", true);
+        CaseConfig caseConfig = new CaseConfig();
+        caseConfig.setPromotion(promotion);
+        promotion.getConditions().forEach(condition -> {
+            if (condition instanceof PaymentModeCondition paymentModeCondition) {
+                caseConfig.setPaymentMode(paymentModeCondition.getPaymentMode());
+            }
+        });
+        caseConfig.setLang("kz_ru");
+        caseConfig.setSteps(stepHandlersService.getRequiredStepsForPromotion(promotion));
+
+        return executeCase(caseConfig, webDriver);
+    }
+    
 
     @Override
     public List<StepResult> executeCase(final CaseConfig caseConfig, final WebDriver webDriver) {

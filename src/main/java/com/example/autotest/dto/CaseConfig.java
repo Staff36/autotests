@@ -9,6 +9,8 @@ import java.util.Map;
 
 import org.apache.commons.collections4.CollectionUtils;
 
+import com.example.autotest.dto.promotions.Promotion;
+
 @Data
 public class CaseConfig implements Cloneable {
     private String name;
@@ -26,6 +28,8 @@ public class CaseConfig implements Cloneable {
     private String deliveryMode;
     private boolean citiesValidationRequired;
     private boolean isCustomerLoggedIn;
+    private Promotion promotion;
+    private Integer retryAttempts;
 
     @Override
     public CaseConfig clone() {

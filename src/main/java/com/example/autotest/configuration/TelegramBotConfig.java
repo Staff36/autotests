@@ -9,18 +9,18 @@ import org.telegram.telegrambots.meta.exceptions.TelegramApiException;
 import org.telegram.telegrambots.meta.generics.BotSession;
 import org.telegram.telegrambots.updatesreceivers.DefaultBotSession;
 
-@Configuration
+// @Configuration
 public class TelegramBotConfig {
 
-    @Autowired
+    // @Autowired
     private AbilityBot abilityBot;
 
-    @Bean
+    // @Bean
     public TelegramBotsApi telegramBotsApi() throws TelegramApiException {
         return new TelegramBotsApi(DefaultBotSession.class);
     }
 
-    @Bean
+    // @Bean
     public BotSession botSession(TelegramBotsApi botsApi) throws TelegramApiException {
         return botsApi.registerBot(abilityBot);
     }

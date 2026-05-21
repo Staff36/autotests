@@ -62,8 +62,8 @@ public class TradeInCartPageServiceHandler implements AddedServiceHandler {
     private ApplicationConfigService applicationConfigServiceImpl;
     @Autowired
     private SimpMessagingTemplate template;
-    @Autowired
-    private TelegramBot telegramBot;
+    // @Autowired
+    // private TelegramBot telegramBot;
     
     @Override
     public StepResult handleAddedService(final WebDriver webDriver, final CaseConfig caseConfig, final AddedService addedService) {
@@ -129,7 +129,7 @@ public class TradeInCartPageServiceHandler implements AddedServiceHandler {
         webDriver.switchTo().window(tabs.get(0));
         try {
             final Cookie cookieNamed = webDriver.manage().getCookieNamed("kz-cart");
-            telegramBot.sendAskToEvaluateTKI(cookieNamed.getValue(), String.join(" ",addedService.getBrand(), addedService.getServiceSku()));
+            // telegramBot.sendAskToEvaluateTKI(cookieNamed.getValue(), String.join(" ",addedService.getBrand(), addedService.getServiceSku()));
         } catch (RuntimeException e) {
             log.error("[{}]: {}", caseConfig.getName(), e.getMessage());
         }
